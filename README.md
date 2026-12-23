@@ -1,6 +1,8 @@
 ## SUMO · Independent study guide
 
-[Open teaching example in Thompson Axiomata WebVOWL](https://webvowl.thompsonaxiomata.com/#sumo-example) · [Explore the Atlas record](https://thompsonaxiomata.com/atlas/record/sumo/) · [Publisher resource](https://www.ontologyportal.org/)
+[Teaching example in WebVOWL](https://webvowl.thompsonaxiomata.com/#sumo-example) · [Explore the Atlas record](https://thompsonaxiomata.com/atlas/record/sumo/) · [Publisher resource](https://www.ontologyportal.org/)
+
+The original theory uses SUO-KIF. A complete current OWL translation with redistribution terms was not verified.
 
 Suggested Upper Merged Ontology connects general categories with more specialized domain theories.
 
