@@ -1021,9 +1021,10 @@ For example, plastic is a &%material of my computer monitor.  Compare
 Union, a &%Meteoroid is a solid object moving in interplanetary space, of a size
 considerably smaller than an asteroid and considerably larger than an atom.")
 
-(subclass Meteorite Meteoroid)
-(documentation Meteorite EnglishWrittenLanguage "Any &%Meteoroid that leaves traces on the surface
-of &%Earth.")
+(subclass Meteorite SelfConnectedObject)
+(documentation Meteorite EnglishWrittenLanguage "A solid object that traveled through outer space
+and has reached the surface of &%Earth. A &%Meteorite is not a &%Meteoroid,
+because every &%Meteoroid is located in outer space.")
 
 (subclass Volcano LandForm)
 (documentation Volcano EnglishWrittenLanguage "A &%Volcano in the broadest sense, i.e., a region
@@ -8702,13 +8703,6 @@ have a &%TimeInterval as a common part.")
       (temporalPart ?INTERVAL3 ?INTERVAL1)
       (temporalPart ?INTERVAL3 ?INTERVAL2))))
 
-(=>
-  (and
-    (instance ?INTERVAL3 TimePosition)
-    (temporalPart ?INTERVAL3 ?INTERVAL1)
-    (temporalPart ?INTERVAL3 ?INTERVAL2))
-  (overlapsTemporally ?INTERVAL1 ?INTERVAL2))
-
 (instance during TransitiveRelation)
 (instance during BinaryPredicate)
 (instance during IrreflexiveRelation)
@@ -12323,7 +12317,7 @@ Technically, &%Winds moving through the atmosphere up to an altitude
 of 500 feet.")
 
 (documentation MilesPerHour EnglishWrittenLanguage "&%MilesPerHour is a unit for
-measuring speed, expressed in the number of &%Miles travelled in a one &%HourDuration.")
+measuring speed, expressed in the number of &%Miles traveled in a one &%HourDuration.")
 (documentation MilesPerHour ChineseSimplifiedWriting "&%MilesPerHour是一个速度计量单位，
 表示每小時(&%HourDuration)经过的英里(&%Mile)距离。")
 (names "mph" MilesPerHour)
@@ -13030,7 +13024,7 @@ for the service.")
   (instance ?BUSINESS CommercialService)
   (exists (?AGENT)
     (and
-      (instance ?AGENT CommercialAgent)
+      (attribute ?AGENT CommercialAgent)
       (agent ?BUSINESS ?AGENT))))
 
 (subclass Betting FinancialTransaction)
@@ -15886,17 +15880,21 @@ else.  (&%inhabits ?ORGANISM ?OBJECT) means that ?OBJECT is the residence
 (subrelation home inhabits)
 (instance home BinaryPredicate)
 (domain home 1 Human)
-(domain home 2 PermanentResidence)
+(domain home 2 Residence)
 (documentation home EnglishWrittenLanguage "The relation between a &%Human and a
-&%PermanentResidence of the &%Human.")
+&%Residence that is the &%Human's home. It is usually a &%PermanentResidence,
+but need not be: someone may make a home in a &%TemporaryResidence, such as a
+hotel room.")
 
 (subrelation stays inhabits)
 (instance stays BinaryPredicate)
 (disjointRelation stays home)
 (domain stays 1 Human)
-(domain stays 2 TemporaryResidence)
+(domain stays 2 Residence)
 (documentation stays EnglishWrittenLanguage "The relation between a &%Human and a
-&%TemporaryResidence of the &%Human.")
+&%Residence where the &%Human stays without making it a &%home. It is usually a
+&%TemporaryResidence, but need not be: someone may stay in a friend's
+&%PermanentResidence.")
 
 (subclass Plant Organism)
 (documentation Plant EnglishWrittenLanguage "An &%Organism having cellulose cell walls, growing
@@ -16379,7 +16377,10 @@ all &%SelfConnectedObjects containing &%Nutrients, such as &%Carbohydrates,
       (instance ?NUTRIENT Nutrient)
       (part ?NUTRIENT ?FOOD))))
 
-(documentation Food EnglishWrittenLanguage "Food that is fit for &%Human.")
+(documentation Food EnglishWrittenLanguage "Anything of a kind that a &%Human can
+ingest and metabolize, i.e. (&%FoodForFn &%Human). Membership depends on the
+kind of thing, not on its present condition: a spoiled apple is still
+&%Food.")
 (equal Food
   (FoodForFn Human))
 (subclass Food SelfConnectedObject)
@@ -17105,8 +17106,20 @@ certain privileges in the professional world.")
 or recording a monetary transaction")
 
 (subclass Currency FinancialInstrument)
-(documentation Currency EnglishWrittenLanguage "Any element of the official currency of some
-&%Nation.  This covers both &%CurrencyBills and &%CurrencyCoins.")
+(documentation Currency EnglishWrittenLanguage "A bill or coin issued by a government or
+central bank to serve as money.  This covers both &%CurrencyBills and
+&%CurrencyCoins.  Membership depends on what the object was issued for, not
+on whether it is still legal tender: a French franc coin withdrawn from
+circulation is still &%Currency.  Which unit is the official currency of an
+area is stated with &%currencyType.")
+
+(=>
+  (instance ?CURRENCY Currency)
+  (hasPurpose ?CURRENCY
+    (exists (?T)
+      (and
+        (instance ?T FinancialTransaction)
+        (patient ?T ?CURRENCY)))))
 
 (=>
   (instance ?CURRENCY Currency)
@@ -17267,17 +17280,26 @@ provides some accomodation for sleeping.")
         (part ?RESIDENCE ?BUILDING)))))
 
 (subclass PermanentResidence Residence)
-(documentation PermanentResidence EnglishWrittenLanguage "A &%Residence where people live, i.e.
-where people have a &%home.")
+(documentation PermanentResidence EnglishWrittenLanguage "A &%Residence made for people to
+live in, i.e. to be someone's &%home. A &%PermanentResidence remains one while
+no one lives in it, for example while it is for sale.")
 
 (=>
   (instance ?RESIDENCE PermanentResidence)
-  (exists (?PERSON)
-    (home ?PERSON ?RESIDENCE)))
+  (hasPurpose ?RESIDENCE
+    (exists (?PERSON)
+      (home ?PERSON ?RESIDENCE))))
 
 (subclass TemporaryResidence Residence)
-(documentation TemporaryResidence EnglishWrittenLanguage "A &%Residence which is strictly
-temporary, i.e. where no one makes his/her &%home.")
+(documentation TemporaryResidence EnglishWrittenLanguage "A &%Residence made for people to
+stay in temporarily (&%stays), such as a hotel room or a hostel, rather than to
+be someone's &%home.")
+
+(=>
+  (instance ?RESIDENCE TemporaryResidence)
+  (hasPurpose ?RESIDENCE
+    (exists (?PERSON)
+      (stays ?PERSON ?RESIDENCE))))
 
 (subclass ResidentialBuilding Building)
 (subclass ResidentialBuilding Residence)
@@ -17298,7 +17320,7 @@ function.")
 (subclass SingleFamilyResidence PermanentResidence)
 (documentation SingleFamilyResidence EnglishWrittenLanguage "A &%PermanentResidence which is
 intended to be the &%home of a single &%SocialUnit.  This class covers
-&%Houses, &%ApartmentUnits, and &%CondominiumUnits.")
+&%Houses and &%ApartmentUnits, including units held as &%CondominiumUnits.")
 
 (=>
   (instance ?RESIDENCE SingleFamilyResidence)
@@ -17575,7 +17597,7 @@ the places inhabited by &%Humans/&%Animals.")
 (subclass ExplosiveMine ExplosiveDevice)
 
 (documentation ExplosiveMine EnglishWrittenLanguage "An &%ExplosiveMine is an &%ExplosiveDevice 
-placed &%UndergroundArea or &%UnderwaterRegion that explodes when disturbed, or with &%ElectronicSignalling.")
+placed &%UndergroundArea or &%UnderwaterRegion that explodes when disturbed, or with &%ElectronicSignaling.")
 
 (subclass Machine Device)
 (documentation Machine EnglishWrittenLanguage "&%Machines are &%Devices that that have a
@@ -17715,16 +17737,25 @@ distinct for any given first argument.")
 ; ; This following part contains definitions and axioms relating to
 ; social ; groups and the relations between them.
 
-(subclass CommercialAgent AutonomousAgent)
-(documentation CommercialAgent EnglishWrittenLanguage "An &%AutonomousAgent that
-provides products and/or services for a fee with the aim of making a
-profit.")
+(instance CommercialAgent RelationalAttribute)
+(documentation CommercialAgent EnglishWrittenLanguage "The &%RelationalAttribute of an
+&%AutonomousAgent that provides products and/or services for a fee with
+the aim of making a profit. It is an attribute because a person or an
+organization can start or stop trading.")
+
+(=>
+  (attribute ?AGENT CommercialAgent)
+  (instance ?AGENT AutonomousAgent))
 
 ; ; KJN: Moved from Media.kif
-(subclass Business CommercialAgent)
 (subclass Business Organization)
 (documentation Business EnglishWrittenLanguage "An &%instance of &%Business is an &%Organization
-that is a &%CommercialAgent.")
+set up to provide products and/or services for a fee with the aim of
+making a profit, and so has the attribute &%CommercialAgent.")
+
+(=>
+  (instance ?BUSINESS Business)
+  (attribute ?BUSINESS CommercialAgent))
 
 ; ; KJN: Removing this and putting in definition of Corporation that
 ; subclasses it from Business ;(subclass Corporation CommercialAgent)
@@ -17944,7 +17975,7 @@ of ?CHILD.")
 (documentation BiologicalSpecies EnglishWrittenLanguage "The &%Class of all
 biological species, i.e. the class of all classes of &%Organism whose
 instances can interbreed.  Classes defined by sex or life stage, such as
-&%Woman, &%HumanAdult or &%Hen, are not species.")
+&%Woman or &%Hen, are not species.")
 (termFormat EnglishWrittenLanguage BiologicalSpecies "biological species")
 
 (=>
@@ -17952,7 +17983,7 @@ instances can interbreed.  Classes defined by sex or life stage, such as
   (subclass ?SPECIES Organism))
 
 ;; Offspring belong to their parents' species.  Restricted to species: classes
-;; defined by sex or life stage (Woman, HumanAdult, Hen) are not inherited.
+;; defined by sex or life stage (Woman, Hen) are not inherited.
 (=>
   (and
     (parent ?CHILD ?PARENT)
@@ -18240,25 +18271,39 @@ the force is an official &%GovernmentOrganization.")
 (capability ViolentContest agent MilitaryForce)
 
 (subclass MilitaryOrganization MilitaryForce)
-(subclass MilitaryOrganization GovernmentOrganization)
+
+(=>
+  (instance ?ORG MilitaryOrganization)
+  (attribute ?ORG GovernmentOrganization))
+
 (documentation MilitaryOrganization EnglishWrittenLanguage "Any heavily armed &%Organization
 that is part of a &%Government and that is charged with representing the
 &%Government in international conflicts.")
 
 (subclass ParamilitaryOrganization MilitaryForce)
-(disjoint ParamilitaryOrganization GovernmentOrganization)
+
+(=>
+  (instance ?ORG ParamilitaryOrganization)
+  (not
+    (attribute ?ORG GovernmentOrganization)))
+
 (documentation ParamilitaryOrganization EnglishWrittenLanguage "An &%Organization which is much
 like a &%MilitaryOrganization, e.g. it is made up of armed fighters, except that it
 is not associated with a &%Government.")
 
-(subclass GovernmentOrganization Organization)
+(instance GovernmentOrganization RelationalAttribute)
 (documentation GovernmentOrganization EnglishWrittenLanguage "&%GovernmentOrganization is the
-class of official &%Organizations that are concerned with the government
-of a &%GeopoliticalArea at some level.  They may be a &%subOrganization
-of a government.")
+&%RelationalAttribute of an official &%Organization that is concerned with
+the government of a &%GeopoliticalArea at some level, as a &%Government or
+a &%subOrganization of one.  It is an attribute because an organization can
+be privatized or nationalized and remain the same organization.")
 
 (=>
-  (instance ?ORG GovernmentOrganization)
+  (attribute ?ORG GovernmentOrganization)
+  (instance ?ORG Organization))
+
+(=>
+  (attribute ?ORG GovernmentOrganization)
   (exists (?GOV)
     (and
       (instance ?GOV Government)
@@ -18268,15 +18313,19 @@ of a government.")
   (and
     (instance ?GOV Government)
     (subOrganization ?ORG ?GOV))
-  (instance ?ORG GovernmentOrganization))
+  (attribute ?ORG GovernmentOrganization))
 
 (=>
   (and
     (subOrganization ?ORG ?GOV)
-    (instance ?GOV GovernmentOrganization))
-  (instance ?ORG GovernmentOrganization))
+    (attribute ?GOV GovernmentOrganization))
+  (attribute ?ORG GovernmentOrganization))
 
-(subclass Government GovernmentOrganization)
+(subclass Government Organization)
+
+(=>
+  (instance ?GOV Government)
+  (attribute ?GOV GovernmentOrganization))
 
 (documentation Government EnglishWrittenLanguage "The ruling body of a &%GeopoliticalArea.")
 
@@ -18290,11 +18339,16 @@ of a government.")
 the United States, (&%GovernmentFn &%PuertoRico) denotes the government of
 the Commonwealth of Puerto Rico.")
 
-(subclass PoliceOrganization GovernmentOrganization)
-(documentation PoliceOrganization EnglishWrittenLanguage "Any &%GovernmentOrganization
-that is charged with domestic enforcement of the laws of the &%Government.")
+(subclass PoliceOrganization Organization)
+(documentation PoliceOrganization EnglishWrittenLanguage "Any &%Organization with the
+&%GovernmentOrganization attribute that is charged with domestic enforcement
+of the laws of the &%Government.")
 
-(subclass JudicialOrganization GovernmentOrganization)
+(=>
+  (instance ?ORG PoliceOrganization)
+  (attribute ?ORG GovernmentOrganization))
+
+(subclass JudicialOrganization Organization)
 (documentation JudicialOrganization EnglishWrittenLanguage "&%JudicialOrganization is the class
 of &%Organizations whose primary purpose is to render judgments according
 to the statutes or regulations of a government or other organization.
@@ -19180,7 +19234,7 @@ For example, (&%occupiesPosition &%TomSmith &%ResearchDirector
 (subclass NormativeAttribute RelationalAttribute)
 (documentation NormativeAttribute EnglishWrittenLanguage "A &%Class containing all of the
 &%Attributes that are specific to morality, legality, aesthetics,
-etiquette, etc.  Many of these attributes express a judgement that
+etiquette, etc.  Many of these attributes express a judgment that
 something ought or ought not to be the case.")
 
 (instance modalAttribute BinaryPredicate)
@@ -19509,7 +19563,8 @@ detected by an act of &%Perception.")
 (=>
   (and
     (instance ?PERCEPTION Perception)
-    (patient ?PERCEPTION ?OBJ))
+    (patient ?PERCEPTION ?OBJ)
+    (instance ?OBJ Object))
   (exists (?PROP)
     (and
       (instance ?PROP PerceptualAttribute)
@@ -20392,7 +20447,7 @@ of the relation and the third argument is the likely value.")
 
 (instance subclass ClosedWorldPredicate)
 
-(subclass OrganismRemains Organism)
+(subclass OrganismRemains OrganicObject)
 (documentation OrganismRemains EnglishWrittenLanguage "An
 &%instance of &%OrganismRemains is &%Dead matter of a
 formerly &%Living &%Organism: &%Plant, &%Animal, or

@@ -207,7 +207,7 @@ sectarian conventions are prescribed.")
   IhramPeriod
   EnglishWrittenLanguage
   "Special Muslim practices including
-the type of clothing, hair cutting/shaving and behaviour prior to and during
+the type of clothing, hair cutting/shaving and behavior prior to and during
 Pilgrimage ceremonies.")
 
 (subclass IhramPeriod ReligiousProcess)
@@ -328,7 +328,7 @@ the day of The Greater ?eid (Eid Aladha).")
   (attribute ?S Udhiyah)
   (exists (?UR)
     (and
-      (instance ?S Lamb)
+      (attribute ?S Lamb)
       (instance ?UR UdhiyahRitual)
       (patient ?UR ?S))))
 

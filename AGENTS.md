@@ -88,6 +88,39 @@ When writing axioms:
   animals. Leave out a commonsense problem whose answer needs a psychological
   state of an animal, rather than widening a term to `Animal`.
 
+### The second pass over the documentation
+
+Writing the axioms while you write the term is not enough, and relying on it is
+the commonest way this rule is broken. **After a term, a block of terms or a
+chapter is finished, go back over every `documentation` string sentence by
+sentence and check that each factual claim has an axiom behind it.** Do this as
+a separate, deliberate pass, not as part of drafting.
+
+`tools/docaxiom.py` in the Medicine working directory does the mechanical half:
+for each term it lists the `&%` links in its documentation that never co-occur
+with it in any axiom of the loaded KB. Treat its output as a worklist, not as
+background. It does not catch a claim made without a link, so read the prose
+too.
+
+Two failures to guard against:
+
+- **Do not delete documentation to make the check pass.** A factual sentence
+  from a reputable source deserves an axiom. Cutting it is a loss and silently
+  makes the ontology say less.
+- **Do not let the prose generalize beyond the axioms.** If the documentation
+  says a condition always has some property and the axiom says it usually does,
+  one of the two is wrong.
+
+When a claim cannot be formalized now, record it rather than leaving it. Append
+it to `MedicalConditions-unformalized.md` (or the equivalent for the file you
+are working in), saying which term, which sentence, and which of these it is:
+
+- **needs higher-order logic** or some construct SUMO lacks -- ask the
+  maintainer for guidance before inventing one;
+- **blocked on a missing term** -- name the term that would be needed;
+- **skipped for time** -- say so plainly in your report to the maintainer. Never
+  let a time budget silently reduce what a term says.
+
 ## 3. Documentation strings
 
 - **Hyperlink every SUMO concept** with `&%`: `&%Diode`, and for plurals the
@@ -150,6 +183,65 @@ Write axioms in the `Merge.kif` layout:
 ```
 
 Use the same layout when you show an axiom in a report or a message.
+
+### Search for an existing term case-insensitively, with checkdupes.py
+
+Before declaring a term, search for it **case-insensitively**. SUMO's
+capitalization of compound names is not consistent -- it has `BathTub` and
+`WhirlpoolBathtub` within one concept family, and `Covid19` alongside
+documentation that links to `COVID19` -- so a case-sensitive grep for the name
+you are about to declare finds nothing and you declare it anyway.
+
+This project has made three duplicate terms that way: a second `Anosmia`, a
+second bath tub, and a second COVID-19. **Twice after the rule had been written
+down.** A rule that has to be remembered is not a rule, so it is now mechanical:
+
+    python3 -I tools/checkdupes.py MedicalConditions.kif
+
+It reports any term the file declares that collides, ignoring case, with a term
+declared in another constituent, and exits non-zero if there are any. Run it
+alongside `checkdefs.py` and `ruleaudit.py` before every commit. It would have
+caught two of the three.
+
+### Check parenthesis balance yourself
+
+**An unbalanced parenthesis does not show up as a validation error.** The parse
+stops where the imbalance is, every form after it is dropped, and the validator
+then has less to complain about -- so a file truncated two thousand lines early
+can report exactly the error and warning counts it reported when it was whole.
+A clean validate is not evidence that a file parsed.
+
+After any edit, check the depth outside string literals before trusting any
+other check, and do it in the same script that writes the file so a bad edit
+never reaches disk:
+
+```python
+def depth(src):
+    d = 0; ins = False; i = 0
+    while i < len(src):
+        c = src[i]
+        if ins:
+            if c == '"': ins = False
+        elif c == '"': ins = True
+        elif c == ';':                    # skip to end of line
+            while i < len(src) and src[i] != '\n': i += 1
+        elif c == '(': d += 1
+        elif c == ')': d -= 1
+        i += 1
+    return d
+
+assert depth(open(path).read()) == 0
+```
+
+**Comments must be skipped, not just strings.** A version of this check that
+skipped only string literals reported `Mid-level-ontology.kif` at depth 2 and
+`Merge.kif` at depth 1 — both of which parse perfectly. Commented-out axioms
+leave unbalanced parentheses behind, and there are enough of them in the core
+files to make a naive counter useless. Compare depth against zero, not against
+whatever the file measured before your edit, once comments are skipped.
+
+A term count that falls when nothing was deleted is the other symptom; the
+`ruleaudit.py` figure is worth watching for that reason.
 
 ## 5. Files
 
@@ -245,8 +337,6 @@ Known prover pitfalls:
   so list excluded values explicitly or assert `(not (equal A B))`.
 - **`SingleValuedRelation` isn't used.** Its axiom has row variables and isn't
   selected, so state `(=> (and (r ?X ?A) (r ?X ?B)) (equal ?A ?B))` directly.
-- **Two-rule chains can time out** even when each step proves. State the
-  composed rule too.
 - **Unit arithmetic over `MeasureFn`** (for example, ampere hours to coulombs)
   times out in TFF.
 - **Use the current repository.** If every TFF query proves, check whether the

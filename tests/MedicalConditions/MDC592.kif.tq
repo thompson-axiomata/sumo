@@ -1,0 +1,48 @@
+;; DISCLAIMER:
+;; This information is provided for general educational and informational
+;; purposes only and does not constitute medical advice, diagnosis, or
+;; treatment. It is not a substitute for professional clinical judgment or an
+;; evaluation by a qualified healthcare provider who knows your medical
+;; history. Always seek the advice of a physician or other qualified health
+;; professional with any questions about a medical condition, and never
+;; disregard or delay seeking professional care because of something you have
+;; read here.
+;; U07.1, and the fact that had to be moved to a term that already existed.
+;;
+;; This section first declared a COVID19 of its own, on the strength of a search
+;; that found that name undeclared.  The search was CASE-SENSITIVE and SUMO already
+;; had Covid19, in VirusProteinAndCellPart.kif, with documentation, a
+;; diseaseMortality, three diseaseSymptom facts and axioms using it.  The term was
+;; not missing; it was spelled differently.  That is the THIRD duplicate this
+;; project has made and the second from this exact cause, after the bath tub of
+;; ICD-10 letter code W -- and the lesson written down then was to search case-insensitively,
+;; which two ICD-10 letter codes later this section did not do.
+;;
+;; The repair matters beyond tidiness: a differential engine could have ranked
+;; Covid19 from its symptoms while the ICD-10 code pointed at the other name, so the
+;; disease with the findings and the disease with the code were two different things.
+;;
+;; diseasePathogen is chapter I's relation, so the last ICD-10 letter code of the pass still
+;; uses the first ICD-10 letter code's vocabulary.
+
+(name MDC592)
+(category MedicalConditions-letterU)
+(english "COVID-19 is caused by SARS-CoV-2")
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Anatomy.kif)
+(file Geography.kif)
+(file Medicine.kif)
+(file WMD.kif)
+(file VirusProteinAndCellPart.kif)
+(file Pharmacology.kif)
+(file emotion.kif)
+(file Transportation.kif)
+(file HPOFindings.kif)
+(file MedicalConditions.kif)
+(time 60)
+(answer yes)
+
+(query
+(diseasePathogen Covid19 SARSCoV2)
+)

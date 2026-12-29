@@ -92,14 +92,18 @@
   (instance ?X HistoricalCity)
   (attribute ?X Historical))
       
-(subclass DutyFreeStore RetailStore)
-(documentation DutyFreeStore EnglishWrittenLanguage "&%DutyFreeStore is a type of &%RetailStore
-that sells products that are &%DutyFree")
+(instance DutyFreeStore NormativeAttribute)
+(subAttribute DutyFreeStore DutyFree)
+(documentation DutyFreeStore EnglishWrittenLanguage "The &%NormativeAttribute of a &%RetailStore
+that is licensed to sell products that are &%DutyFree. It is an attribute
+because the same store can gain or lose that licence.")
 (termFormat EnglishWrittenLanguage DutyFreeStore "duty free store")
 
 (=>
-  (instance ?X DutyFreeStore)
-  (attribute ?X DutyFree))
+  (attribute ?X DutyFreeStore)
+  (and
+    (instance ?X RetailStore)
+    (attribute ?X DutyFree)))
       
 (subclass IndoorSwimmingPool SwimmingPool)
 (documentation IndoorSwimmingPool EnglishWrittenLanguage "&%IndoorSwimmingPool is a type of
@@ -406,6 +410,9 @@ that is &%Suburban")
 ;; any reliable source      
 (subclass MealPlanCaribbean MealPlan)
 (termFormat EnglishWrittenLanguage MealPlanCaribbean "caribbean meal plan")
+(documentation MealPlanCaribbean EnglishWrittenLanguage "A &%MealPlan, called the Caribbean
+plan, in which a hotel stay includes breakfast. It is distinguished from
+plans that include more meals.")
 
 (subrelation externalVideo externalImage)
 (instance externalVideo BinaryPredicate)
@@ -666,8 +673,8 @@ a &%HotelUnit")
     (instance ?FAM FamilyGroup)
     (member ?CHILD1 ?FAM)
     (member ?CHILD2 ?FAM)
-    (instance ?CHILD1 HumanChild)
-    (instance ?CHILD2 HumanChild))
+    (attribute ?CHILD1 HumanChild)
+    (attribute ?CHILD2 HumanChild))
   (modalAttribute
     (inScopeOfInterest ?FAM ?FP) Likely))
  
@@ -813,15 +820,15 @@ of &%Renting where the &%patient is a &%MobileCellPhone.")
       (patient ?RENT ?VIDEO))))
       
 (subclass BathroomTelephone Telephone)
-(documentation BathroomTelephone EnglishWrittenLanguage "a &%Telephone located in the &%Bathroom") 
+(documentation BathroomTelephone EnglishWrittenLanguage "a &%Telephone made to be used in a &%Bathroom") 
 (termFormat EnglishWrittenLanguage BathroomTelephone "bathroom  telephone") 
 
 (=>
   (instance ?PHONE BathroomTelephone)
-  (exists (?BATH)
-    (and
-      (instance ?PHONE Telephone)
-      (instance ?BATH Bathroom)
-      (located ?PHONE ?BATH))))    
+  (hasPurpose ?PHONE
+    (exists (?BATH)
+      (and
+        (instance ?BATH Bathroom)
+        (located ?PHONE ?BATH)))))    
 
         

@@ -86,6 +86,9 @@
 (documentation CentralSouthAmerica EnglishWrittenLanguage "The &%CentralSouthAmerica is a &%GeographicArea that encompasses the central portion of the &%SouthAmerica continent, typically encompassing regions within the interior of the southern landmass.")
 (instance CentralSouthAmerica GeographicArea)
 (instance EasternSouthAmerica GeographicArea)
+(documentation EasternSouthAmerica EnglishWrittenLanguage "The eastern part of &%SouthAmerica,
+a &%GeographicArea in the &%WesternHemisphere that includes &%Brazil. It
+extends into both the &%NorthernHemisphere and the &%SouthernHemisphere.")
 (documentation NorthernSouthAmerica EnglishWrittenLanguage "The &%NorthernSouthAmerica is a &%GeographicArea that comprises the northernmost portion of the continent of South America.")
 (instance NorthernSouthAmerica GeographicArea)
 (documentation SouthernSouthAmerica EnglishWrittenLanguage "The &%SouthernSouthAmerica is a &%GeographicArea that encompasses the southernmost portion of the continent of South America.")
@@ -2585,7 +2588,7 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 (documentation
   InternationalBorder
   EnglishWrittenLanguage
-  "&%InternationalBorder is the subclass of &%GeographicAreas where the areas of two &%Nations meet.")
+  "&%InternationalBorder is the subclass of &%GeographicAreas where the areas of two particular &%Nations meet, as given by (&%BorderFn ?NATION1 ?NATION2). A border is individuated by the two nations, so when they unite it ends rather than becoming an internal border.")
 
 (subclass Checkpoint GeographicArea)
 (documentation
@@ -2834,7 +2837,7 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     (instance ?AREA GeopoliticalArea))
   (not (exists (?CLAIM)
     (and
-      (instance ?CLAIM MaritimeClaimArea)
+      (attribute ?CLAIM MaritimeClaimArea)
       (claimedTerritory ?CLAIM ?AREA)))))
 
 (=>
@@ -2876,32 +2879,32 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 (instance maritimeClaimType BinaryPredicate)
 (domain maritimeClaimType 1 GeopoliticalArea)
-(domainSubclass maritimeClaimType 2 MaritimeClaimArea)
+(domain maritimeClaimType 2 SovereigntyAttribute)
 
 (documentation
   maritimeClaimType
   EnglishWrittenLanguage
-  "(&%maritimeClaimType ?POLITY ?TYPE) means that the &%GeopoliticalArea ?POLITY claims rights over a &%MaritimeClaimArea of ?TYPE.")
+  "(&%maritimeClaimType ?POLITY ?TYPE) means that the &%GeopoliticalArea ?POLITY claims rights over an area with the &%MaritimeClaimArea attribute ?TYPE.")
 
 (=>
   (and
     (instance ?AREA LandlockedArea)
-    (subclass ?CLAIM MaritimeClaimArea))
+    (subAttribute ?CLAIM MaritimeClaimArea))
   (not (maritimeClaimType ?AREA ?CLAIM)))
 
 (=>
   (and
     (maritimeClaimType ?AREA ?TYPE)
-    (subclass ?TYPE MaritimeClaimArea))
+    (subAttribute ?TYPE MaritimeClaimArea))
   (exists (?CLAIM)
     (and
-      (instance ?CLAIM ?TYPE)
+      (attribute ?CLAIM ?TYPE)
       (claimedTerritory ?CLAIM ?AREA))))
 
 (=>
   (and
-    (instance ?AREA ?TYPE)
-    (subclass ?TYPE MaritimeClaimArea)
+    (attribute ?AREA ?TYPE)
+    (subAttribute ?TYPE MaritimeClaimArea)
     (claimedTerritory ?AREA ?POLITY))
   (maritimeClaimType ?POLITY ?TYPE))
 
@@ -2915,35 +2918,48 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 ; (depth ?TOP ?BOTTOM ?DEPTH) ; (surface ?TOP ?AREA) ; (bottom ?BOTTOM
 ; ?AREA))))
 
-(subclass MaritimeClaimArea GeographicArea)
+(instance MaritimeClaimArea SovereigntyAttribute)
 
 (documentation
   MaritimeClaimArea
   EnglishWrittenLanguage
-  "A &%MaritimeClaimArea is a &%GeographicArea delimited by a geopolitical state's claim, under the &%LawOfTheSea, of rights to certain resources, activities, or jurisdiction in the claimed area. &%MaritimeClaimAreas can pertain to &%WaterAreas, &%SubmergedLandAreas, and &%Airspace.")
+  "&%MaritimeClaimArea is the &%SovereigntyAttribute of a &%GeographicArea over which a geopolitical state claims, under the &%LawOfTheSea, rights to certain resources, activities, or jurisdiction. The claim itself is stated with &%claimedTerritory. It is an attribute rather than a class because the same water, seabed or airspace exists before a claim is made and after it is widened or withdrawn. A &%MaritimeClaimArea can pertain to &%WaterAreas, &%SubmergedLandAreas, and &%Airspace.")
+
+(=>
+  (attribute ?AREA MaritimeClaimArea)
+  (and
+    (instance ?AREA GeographicArea)
+    (exists (?POLITY)
+      (claimedTerritory ?AREA ?POLITY))))
 
 ; ; Types of MaritimeClaimArea: ; (i) contiguous zone
-(subclass MaritimeContiguousZone MaritimeClaimArea)
-(subclass MaritimeContiguousZone SaltWaterArea)
+(instance MaritimeContiguousZone SovereigntyAttribute)
+(subAttribute MaritimeContiguousZone MaritimeClaimArea)
+
+(=>
+  (attribute ?AREA MaritimeContiguousZone)
+  (and
+    (attribute ?AREA MaritimeClaimArea)
+    (instance ?AREA SaltWaterArea)))
 
 (documentation
   MaritimeContiguousZone
   EnglishWrittenLanguage
-  "&%MaritimeContiguousZone is the subclass of &%MaritimeClaimArea that includes areas over which a geopolitical state may exercise some control of activities beyond the 12-mile zone of its &%TerritorialSea. In general, the authorized control is for preventing or punishing activities that would violate laws applying within the 12-mile zone (that is, authorization to chase and intercept). According to the &%LawOfTheSea, a &%MaritimeContiguousZone may extend up to 24 nautical miles from the coast.")
+  "&%MaritimeContiguousZone is the &%MaritimeClaimArea attribute of areas over which a geopolitical state may exercise some control of activities beyond the 12-mile zone of its &%TerritorialSea. In general, the authorized control is for preventing or punishing activities that would violate laws applying within the 12-mile zone (that is, authorization to chase and intercept). According to the &%LawOfTheSea, a &%MaritimeContiguousZone may extend up to 24 nautical miles from the coast.")
 
 (instance MaritimeContiguousZoneFn UnaryFunction)
 (domain MaritimeContiguousZoneFn 1 GeopoliticalArea)
-(range MaritimeContiguousZoneFn MaritimeContiguousZone)
+(range MaritimeContiguousZoneFn SaltWaterArea)
 
 (documentation
   MaritimeContiguousZoneFn
   EnglishWrittenLanguage
-  "(&%MaritimeContiguousZoneFn ?POLITY) denotes the &%MaritimeContiguousZone that is claimed by the &%GeopoliticalArea ?POLITY.")
+  "(&%MaritimeContiguousZoneFn ?POLITY) denotes the &%SaltWaterArea that the &%GeopoliticalArea ?POLITY claims as its &%MaritimeContiguousZone, if it makes such a claim.")
 
 (=>
   (and
     (instance ?AREA GeopoliticalArea)
-    (instance
+    (attribute
       (MaritimeContiguousZoneFn ?AREA)
       MaritimeContiguousZone))
   (claimedTerritory
@@ -2951,17 +2967,23 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     ?AREA))
 
 ; ; (ii) continental shelf
-(subclass MaritimeShelfArea MaritimeClaimArea)
-(subclass MaritimeShelfArea SubmergedLandArea)
+(instance MaritimeShelfArea SovereigntyAttribute)
+(subAttribute MaritimeShelfArea MaritimeClaimArea)
+
+(=>
+  (attribute ?AREA MaritimeShelfArea)
+  (and
+    (attribute ?AREA MaritimeClaimArea)
+    (instance ?AREA SubmergedLandArea)))
 
 (documentation
   MaritimeShelfArea
   EnglishWrittenLanguage
-  "&%MaritimeShelfArea is a subclass of &%MaritimeClaimArea that covers &%SubmergedLandAreas claimed by an adjacent geopolitical area. The &%LawOfTheSea defines the continental shelf as extending up to 200 miles (NM) offshore and including the resources found therein. The defined claim area does not correspond exactly to a geological &%ContinentalShelf, but if there is one, the two areas will overlap spatially.")
+  "&%MaritimeShelfArea is the &%MaritimeClaimArea attribute of &%SubmergedLandAreas claimed by an adjacent geopolitical area. The &%LawOfTheSea defines the continental shelf as extending up to 200 miles (NM) offshore and including the resources found therein. The defined claim area does not correspond exactly to a geological &%ContinentalShelf, but if there is one, the two areas will overlap spatially.")
 
 (=>
   (and
-    (instance ?ZONE MaritimeShelfArea)
+    (attribute ?ZONE MaritimeShelfArea)
     (instance ?WIDTHMEASURE LengthMeasure)
     (equal
       ?WIDTHMEASURE
@@ -2971,7 +2993,7 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 (=>
   (and
-    (instance ?zone MaritimeShelfArea)
+    (attribute ?zone MaritimeShelfArea)
     (instance ?shelf ContinentalShelf)
     (instance ?country Nation)
     (meetsSpatially ?shelf ?country)
@@ -2980,17 +3002,17 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 (instance MaritimeShelfAreaFn UnaryFunction)
 (domain MaritimeShelfAreaFn 1 GeopoliticalArea)
-(range MaritimeShelfAreaFn MaritimeShelfArea)
+(range MaritimeShelfAreaFn SubmergedLandArea)
 
 (documentation
   MaritimeShelfAreaFn
   EnglishWrittenLanguage
-  "(&%MaritimeShelfAreaFn ?POLITY) denotes the &%MaritimeShelfArea that is claimed by the &%GeopoliticalArea ?POLITY.")
+  "(&%MaritimeShelfAreaFn ?POLITY) denotes the &%SubmergedLandArea that the &%GeopoliticalArea ?POLITY claims as its &%MaritimeShelfArea, if it makes such a claim.")
 
 (=>
   (and
     (instance ?AREA GeopoliticalArea)
-    (instance
+    (attribute
       (MaritimeShelfAreaFn ?AREA)
       MaritimeShelfArea))
   (claimedTerritory
@@ -2998,17 +3020,23 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     ?AREA))
 
 ; ; (iii) exclusive economic zone
-(subclass MaritimeExclusiveEconomicZone MaritimeClaimArea)
-(subclass MaritimeExclusiveEconomicZone SaltWaterArea)
+(instance MaritimeExclusiveEconomicZone SovereigntyAttribute)
+(subAttribute MaritimeExclusiveEconomicZone MaritimeClaimArea)
+
+(=>
+  (attribute ?AREA MaritimeExclusiveEconomicZone)
+  (and
+    (attribute ?AREA MaritimeClaimArea)
+    (instance ?AREA SaltWaterArea)))
 
 (documentation
   MaritimeExclusiveEconomicZone
   EnglishWrittenLanguage
-  "&%MaritimeExclusiveEconomicZone is the subclass of &%MaritimeClaimArea that represents the offshore area that coastal nations can claim for fishing and other uses of the ocean water and seabed found there.")
+  "&%MaritimeExclusiveEconomicZone is the &%MaritimeClaimArea attribute of the offshore area that coastal nations can claim for fishing and other uses of the ocean water and seabed found there.")
 
 (=>
   (and
-    (instance ?ZONE MaritimeExclusiveEconomicZone)
+    (attribute ?ZONE MaritimeExclusiveEconomicZone)
     (instance ?WIDTHMEASURE LengthMeasure)
     (equal
       ?WIDTHMEASURE
@@ -3018,17 +3046,17 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 (instance MaritimeExclusiveEconomicZoneFn UnaryFunction)
 (domain MaritimeExclusiveEconomicZoneFn 1 GeopoliticalArea)
-(range MaritimeExclusiveEconomicZoneFn MaritimeExclusiveEconomicZone)
+(range MaritimeExclusiveEconomicZoneFn SaltWaterArea)
 
 (documentation
   MaritimeExclusiveEconomicZoneFn
   EnglishWrittenLanguage
-  "(&%MaritimeExclusiveEconomicZoneFn ?POLITY) denotes the &%MaritimeExclusiveEconomicZone that is claimed by the &%GeopoliticalArea ?POLITY.")
+  "(&%MaritimeExclusiveEconomicZoneFn ?POLITY) denotes the &%SaltWaterArea that the &%GeopoliticalArea ?POLITY claims as its &%MaritimeExclusiveEconomicZone, if it makes such a claim.")
 
 (=>
   (and
     (instance ?AREA GeopoliticalArea)
-    (instance
+    (attribute
       (MaritimeExclusiveEconomicZoneFn ?AREA)
       MaritimeExclusiveEconomicZone))
   (claimedTerritory
@@ -3036,17 +3064,23 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     ?AREA))
 
 ; ; (iv) exclusive fishing zone
-(subclass ExclusiveFishingZone MaritimeClaimArea)
-(subclass ExclusiveFishingZone SaltWaterArea)
+(instance ExclusiveFishingZone SovereigntyAttribute)
+(subAttribute ExclusiveFishingZone MaritimeClaimArea)
+
+(=>
+  (attribute ?AREA ExclusiveFishingZone)
+  (and
+    (attribute ?AREA MaritimeClaimArea)
+    (instance ?AREA SaltWaterArea)))
 
 (documentation
   ExclusiveFishingZone
   EnglishWrittenLanguage
-  "&%ExclusiveFishingZone is the subclass of &%MaritimeClaimArea including offshore areas over which a nation claims exclusive jurisdiction only for fishing purposes (cf. &%MaritimeExclusiveEconomicZone). Zone widths vary up to 200 miles (NM).")
+  "&%ExclusiveFishingZone is the &%MaritimeClaimArea attribute of offshore areas over which a nation claims exclusive jurisdiction only for fishing purposes (cf. &%MaritimeExclusiveEconomicZone). Zone widths vary up to 200 miles (NM).")
 
 (=>
   (and
-    (instance ?ZONE ExclusiveFishingZone)
+    (attribute ?ZONE ExclusiveFishingZone)
     (instance ?WIDTHMEASURE LengthMeasure)
     (equal
       ?WIDTHMEASURE
@@ -3056,17 +3090,17 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 (instance ExclusiveFishingZoneFn UnaryFunction)
 (domain ExclusiveFishingZoneFn 1 GeopoliticalArea)
-(range ExclusiveFishingZoneFn ExclusiveFishingZone)
+(range ExclusiveFishingZoneFn SaltWaterArea)
 
 (documentation
   ExclusiveFishingZoneFn
   EnglishWrittenLanguage
-  "(&%ExclusiveFishingZoneFn ?POLITY) denotes the &%ExclusiveFishingZone that is claimed by the &%GeopoliticalArea ?POLITY.")
+  "(&%ExclusiveFishingZoneFn ?POLITY) denotes the &%SaltWaterArea that the &%GeopoliticalArea ?POLITY claims as its &%ExclusiveFishingZone, if it makes such a claim.")
 
 (=>
   (and
     (instance ?AREA GeopoliticalArea)
-    (instance
+    (attribute
       (ExclusiveFishingZoneFn ?AREA)
       ExclusiveFishingZone))
   (claimedTerritory
@@ -3074,17 +3108,23 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     ?AREA))
 
 ; ; (v) extended fishing zone
-(subclass ExtendedFishingZone MaritimeClaimArea)
-(subclass ExtendedFishingZone SaltWaterArea)
+(instance ExtendedFishingZone SovereigntyAttribute)
+(subAttribute ExtendedFishingZone MaritimeClaimArea)
+
+(=>
+  (attribute ?AREA ExtendedFishingZone)
+  (and
+    (attribute ?AREA MaritimeClaimArea)
+    (instance ?AREA SaltWaterArea)))
 
 (documentation
   ExtendedFishingZone
   EnglishWrittenLanguage
-  "&%ExtendedFishingZone is the subclass of &%MaritimeClaimArea that includes offshore areas over which a nation claims fishing rights, beyond that nation's &%ExclusiveFishingZone. Zone widths vary, from as little as 12 miles (NM) up to a width of 200 miles (NM).")
+  "&%ExtendedFishingZone is the &%MaritimeClaimArea attribute of offshore areas over which a nation claims fishing rights, beyond that nation's &%ExclusiveFishingZone. Zone widths vary, from as little as 12 miles (NM) up to a width of 200 miles (NM).")
 
 (=>
   (and
-    (instance ?ZONE ExtendedFishingZone)
+    (attribute ?ZONE ExtendedFishingZone)
     (instance ?WIDTHMEASURE LengthMeasure)
     (equal
       ?WIDTHMEASURE
@@ -3094,17 +3134,17 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 (instance ExtendedFishingZoneFn UnaryFunction)
 (domain ExtendedFishingZoneFn 1 GeopoliticalArea)
-(range ExtendedFishingZoneFn ExtendedFishingZone)
+(range ExtendedFishingZoneFn SaltWaterArea)
 
 (documentation
   ExtendedFishingZoneFn
   EnglishWrittenLanguage
-  "(&%ExtendedFishingZoneFn ?POLITY) denotes the ExtendedFishingZoneFn that is claimed by the &%GeopoliticalArea ?POLITY, beyond its &%ExclusiveFishingZone.")
+  "(&%ExtendedFishingZoneFn ?POLITY) denotes the &%SaltWaterArea that the &%GeopoliticalArea ?POLITY claims as its &%ExtendedFishingZone, if it makes such a claim, beyond its &%ExclusiveFishingZone.")
 
 (=>
   (and
     (instance ?AREA GeopoliticalArea)
-    (instance
+    (attribute
       (ExtendedFishingZoneFn ?AREA)
       ExtendedFishingZone))
   (claimedTerritory
@@ -3112,25 +3152,31 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     ?AREA))
 
 ; ; (vi) territorial sea
-(subclass TerritorialSea MaritimeClaimArea)
-(subclass TerritorialSea SaltWaterArea)
+(instance TerritorialSea SovereigntyAttribute)
+(subAttribute TerritorialSea MaritimeClaimArea)
+
+(=>
+  (attribute ?AREA TerritorialSea)
+  (and
+    (attribute ?AREA MaritimeClaimArea)
+    (instance ?AREA SaltWaterArea)))
 
 (documentation
   TerritorialSea
   EnglishWrittenLanguage
-  "&%TerritorialSea is the class of contiguous waters over which a &%GeopoliticalArea claims jurisdiction in accordance with the United Nations Convention on the &%LawOfTheSea (LOS), Part II. A territorial sea may be up to 12 miles (&%NauticalMiles) in breadth. A subclass of &%MaritimeClaimArea.")
+  "&%TerritorialSea is the &%MaritimeClaimArea attribute of contiguous waters over which a &%GeopoliticalArea claims jurisdiction in accordance with the United Nations Convention on the &%LawOfTheSea (LOS), Part II. A territorial sea may be up to 12 miles (&%NauticalMiles) in breadth.")
 
 (=>
   (and
-    (instance ?ZONE MaritimeContiguousZone)
+    (attribute ?ZONE MaritimeContiguousZone)
     (claimedTerritory ?ZONE ?AREA)
-    (instance ?WATER TerritorialSea)
+    (attribute ?WATER TerritorialSea)
     (claimedTerritory ?WATER ?AREA))
   (between ?AREA ?WATER ?ZONE))
 
 (=>
   (and
-    (instance ?ZONE TerritorialSea)
+    (attribute ?ZONE TerritorialSea)
     (instance ?WIDTHMEASURE LengthMeasure)
     (equal
       ?WIDTHMEASURE
@@ -3140,17 +3186,17 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 (instance TerritorialSeaFn UnaryFunction)
 (domain TerritorialSeaFn 1 GeopoliticalArea)
-(range TerritorialSeaFn TerritorialSea)
+(range TerritorialSeaFn SaltWaterArea)
 
 (documentation
   TerritorialSeaFn
   EnglishWrittenLanguage
-  "(&%TerritorialSeaFn ?POLITY) denotes the &%TerritorialSea that is claimed by the &%GeopoliticalArea ?POLITY.")
+  "(&%TerritorialSeaFn ?POLITY) denotes the &%SaltWaterArea that the &%GeopoliticalArea ?POLITY claims as its &%TerritorialSea, if it makes such a claim.")
 
 (=>
   (and
     (instance ?AREA GeopoliticalArea)
-    (instance
+    (attribute
       (TerritorialSeaFn ?AREA)
       TerritorialSea))
   (claimedTerritory
@@ -4118,12 +4164,21 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 ; ; M. Land use
 
-(subclass ArableLand LandArea)
+(instance ArableLand LandUseAttribute)
+(subAttribute ArableLand CultivatedLandArea)
+(contraryAttribute ArableLand PermanentCropLand)
 
 (documentation
   ArableLand
   EnglishWrittenLanguage
-  "&%ArableLand is the subclass of &%LandArea that represents land in cultivation with crops that are replanted after each harvest, e.g., wheat and rice.")
+  "&%ArableLand is the &%LandUseAttribute of a &%LandArea in cultivation with crops that are replanted after each harvest, e.g., wheat and rice. Land with this attribute does not also have &%PermanentCropLand.")
+
+(=>
+  (attribute ?L ArableLand)
+  (and
+    (attribute ?L CultivatedLandArea)
+    (not
+      (attribute ?L PermanentCropLand))))
 
 (instance arableLandArea BinaryPredicate)
 (domain arableLandArea 1 GeographicArea)
@@ -4175,7 +4230,7 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     (totalArea ?REGION ?TOTALAREAMEASURE))
   (exists (?ARABLE ?AMOUNT ?ARABLEAREAMEASURE)
     (and
-      (instance ?ARABLE ArableLand)
+      (attribute ?ARABLE ArableLand)
       (geographicSubregion ?ARABLE ?REGION)
       (equal
         ?AMOUNT
@@ -4186,12 +4241,17 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
         (MeasureFn ?AMOUNT ?UNIT))
       (measure ?ARABLE ?ARABLEAREAMEASURE))))
 
-(subclass PermanentCropLand LandArea)
+(instance PermanentCropLand LandUseAttribute)
+(subAttribute PermanentCropLand CultivatedLandArea)
+
+(=>
+  (attribute ?L PermanentCropLand)
+  (attribute ?L CultivatedLandArea))
 
 (documentation
   PermanentCropLand
   EnglishWrittenLanguage
-  "&%PermanentCropLand is the subclass of &%LandArea that represents land cultivated for crops that are produced without replanting after every harvest, such as fruit trees, coffee, rubber, nuts, and vineyards. Does not include timberland. Cf. &%arableLandArea.")
+  "&%PermanentCropLand is the &%LandUseAttribute of a &%LandArea cultivated for crops that are produced without replanting after every harvest, such as fruit trees, coffee, rubber, nuts, and vineyards. Does not include timberland. Cf. &%arableLandArea.")
 
 (instance permanentCropLandArea BinaryPredicate)
 (domain permanentCropLandArea 1 GeographicArea)
@@ -4243,7 +4303,7 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     (totalArea ?REGION ?TOTALAREAMEASURE))
   (exists (?PERMCROP ?AMOUNT ?PERMCROPAREAMEASURE)
     (and
-      (instance ?PERMCROP PermanentCropLand)
+      (attribute ?PERMCROP PermanentCropLand)
       (geographicSubregion ?PERMCROP ?REGION)
       (equal
         ?AMOUNT
@@ -4305,8 +4365,8 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
   (exists (?OTHER ?AMOUNT ?OTHERLANDAREAMEASURE)
     (and
       (instance ?OTHER LandArea)
-      (not (instance ?OTHER ArableLand))
-      (not (instance ?OTHER PermanentCropLand))
+      (not (attribute ?OTHER ArableLand))
+      (not (attribute ?OTHER PermanentCropLand))
       (geographicSubregion ?OTHER ?REGION)
       (equal
         ?AMOUNT
@@ -4321,12 +4381,12 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 
 ; ; N. Irrigated land
 
-(subclass IrrigatedLand LandArea)
+(instance IrrigatedLand LandUseAttribute)
 
 (documentation
   IrrigatedLand
   EnglishWrittenLanguage
-  "&%IrrigatedLand is the subclass of &%LandArea representing land whose water supply is artificially supplied or supplemented.")
+  "&%IrrigatedLand is the &%LandUseAttribute of a &%LandArea whose water supply is artificially supplied or supplemented. Irrigation can be started or stopped on the same land.")
 
 (instance irrigatedLandArea BinaryPredicate)
 (domain irrigatedLandArea 1 GeographicArea)
@@ -4371,7 +4431,7 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     (irrigatedLandArea ?REGION ?IRRIGATEDAREAMEASURE))
   (exists (?IRRLAND ?LANDMEASURE)
     (and
-      (instance ?IRRLAND IrrigatedLand)
+      (attribute ?IRRLAND IrrigatedLand)
       (geographicSubregion ?IRRLAND ?REGION)
       (instance ?LANDMEASURE AreaMeasure)
       (equal
@@ -4557,7 +4617,7 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
   (instance ?FIRE ForestFire)
   (exists (?FOREST)
     (and
-      (instance ?FOREST Forest)
+      (attribute ?FOREST Forest)
       (eventLocated ?FIRE ?FOREST)
       (patient ?FIRE ?FOREST))))
 
@@ -4617,12 +4677,12 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 (documentation
   AcidRainfall
   EnglishWrittenLanguage
-  "&%AcidRainfall is the subclass of &%Raining in which the precipitate contains harmful amounts of &%SulphurDioxide, &%NitricOxide or &%NitrogenDioxide. The standard for acid rain is below 5pH.")
+  "&%AcidRainfall is the subclass of &%Raining in which the precipitate contains harmful amounts of &%SulfurDioxide, &%NitricOxide or &%NitrogenDioxide. The standard for acid rain is below 5pH.")
 
 (documentation
   AcidRainfall
   ChineseSimplifiedWriting
-  "&%AcidRainfall 是 &%Raining 的子类别， 这是当落下 的雨含有足够致害分量的 &%SulphurDioxide、 &%nitricOxide 或 &%NitrogenDioxide。酸雨的标准值是低于 5pH。")
+  "&%AcidRainfall 是 &%Raining 的子类别， 这是当落下 的雨含有足够致害分量的 &%SulfurDioxide、 &%nitricOxide 或 &%NitrogenDioxide。酸雨的标准值是低于 5pH。")
 
 (termFormat ChineseSimplifiedWriting AcidRainfall "酸雨")
 (subclass AcidRainfall Raining)
@@ -4633,7 +4693,7 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
     (and
       (instance ?RAIN WaterSolution)
       (patient ?AR ?RAIN)
-      (instance ?SO2 SulphurDioxide)
+      (instance ?SO2 SulfurDioxide)
       (instance ?NO NitricOxide)
       (instance ?NO2 NitrogenDioxide)
       (or
@@ -4908,12 +4968,15 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
   "&%GreenhouseGas is the subclass of substances that, when present in the atmosphere, trap infrared radiation and cause global warming. Greenhouse gases include carbon dioxide, hydrofluorocarbons, methane, nitrous oxide, ozone, and water vapor.")
 ; (roomTempState GreenhouseGas Gas)
 
-(subclass GroundWater WaterSolution)
+(instance GroundWater RelationalAttribute)
 (documentation
   GroundWater
   EnglishWrittenLanguage
-  "&%GroundWater is the subclass of &%WaterSolution that is found in deposits in the earth.")
-(roomTempState GroundWater Liquid)
+  "&%GroundWater is the &%RelationalAttribute of &%WaterSolution that is found in deposits in the earth. It is an attribute because the same water persists when it is pumped out or comes up in a spring.")
+
+(=>
+  (attribute ?W GroundWater)
+  (instance ?W WaterSolution))
 
 (subclass IndustrialPollution Pollution)
 
@@ -5012,15 +5075,16 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 (documentation
   SeaWater
   EnglishWrittenLanguage
-  "&%SeaWater is the subclass of &%Water from a &%Sea or &%Ocean. On average, seawater in the world's ocean has a salinity of about 3.5% or 35g/  L. This means that every &%Liter of seawater has approximately 35 &%Gram of dissolved salt (predominately sodium and cholride ion) .[Wikipedia]")
+  "&%SeaWater is the subclass of saline &%Water of the kind found in a &%Sea or &%Ocean. It is a class because its salt is part of it, so removing the salt leaves a different portion. On average, seawater in the world's ocean has a salinity of about 3.5% or 35g/  L. This means that every &%Liter of seawater has approximately 35 &%Gram of dissolved salt (predominately sodium and cholride ion) .[Wikipedia]")
 (termFormat EnglishWrittenLanguage SeaWater "sea water")
 
 (=>
   (instance ?SW SeaWater)
-  (exists (?S)
+  (exists (?S ?T)
     (and
-      (located ?SW ?S)
-      (instance ?S SaltWaterArea))))
+      (instance ?S SaltWaterArea)
+      (holdsDuring ?T
+        (located ?SW ?S)))))
 
 (=>
   (and
@@ -5369,19 +5433,19 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
   "Protocol to the 1979 Convention on Long_Range Transboundary Air Pollution on Persistent Organic Pollutants"
   AirPollutionPeristentOrganicPollutantsProtocol)
 
-(documentation AirPollutionSulphur85Protocol EnglishWrittenLanguage "The &%AirPollutionSulphur85Protocol is an &%Agreement, that establishes international standards and commitments aimed at reducing air pollution caused by sulphur emissions.")
-(instance AirPollutionSulphur85Protocol Agreement)
+(documentation AirPollutionSulfur85Protocol EnglishWrittenLanguage "The &%AirPollutionSulfur85Protocol is an &%Agreement, that establishes international standards and commitments aimed at reducing air pollution caused by sulphur emissions.")
+(instance AirPollutionSulfur85Protocol Agreement)
 
 (conventionalLongName
-  "Protocol to the 1979 Convention on Long_Range Transboundary Air Pollution on the Reduction of Sulphur Emissions or Their Transboundary Fluxes by at least 30%"
-  AirPollutionSulphur85Protocol)
+  "Protocol to the 1979 Convention on Long_Range Transboundary Air Pollution on the Reduction of Sulfur Emissions or Their Transboundary Fluxes by at least 30%"
+  AirPollutionSulfur85Protocol)
 
-(documentation AirPollutionSulphur94Protocol EnglishWrittenLanguage "The &%AirPollutionSulphur94Protocol is a specific &%Agreement, formulated as a &%Proposition, that establishes international protocols and obligations concerning the reduction of sulphur emissions to combat &%AirPollution.")
-(instance AirPollutionSulphur94Protocol Agreement)
+(documentation AirPollutionSulfur94Protocol EnglishWrittenLanguage "The &%AirPollutionSulfur94Protocol is a specific &%Agreement, formulated as a &%Proposition, that establishes international protocols and obligations concerning the reduction of sulphur emissions to combat &%AirPollution.")
+(instance AirPollutionSulfur94Protocol Agreement)
 
 (conventionalLongName
-  "Protocol to the 1979 Convention on Long_Range Transboundary Air Pollution on Further Reduction of Sulphur Emissions"
-  AirPollutionSulphur94Protocol)
+  "Protocol to the 1979 Convention on Long_Range Transboundary Air Pollution on Further Reduction of Sulfur Emissions"
+  AirPollutionSulfur94Protocol)
 
 (documentation AirPollutionVolatileOrganicCompoundsProtocol EnglishWrittenLanguage "An &%AirPollutionVolatileOrganicCompoundsProtocol is a kind of &%Agreement that establishes formal guidelines, standards, or treaties specifically aimed at monitoring and reducing the emission of volatile organic compounds to mitigate the effects of air pollution.")
 (instance AirPollutionVolatileOrganicCompoundsProtocol Agreement)
@@ -5699,6 +5763,9 @@ axis relative to the plane of Earth's orbit, and so are not perfectly fixed. [Wi
 (instance PlanetEarthSurface GeographicArea)
 (instance PlanetEarthSurface SelfConnectedObject)
 (surface PlanetEarthSurface PlanetEarth)
+(documentation PlanetEarthSurface EnglishWrittenLanguage "The surface of &%PlanetEarth, a
+self-connected &%GeographicArea. Every &%Continent and every
+&%Hemisphere is a geographic subregion of it.")
 
 (=>
   (instance ?AREA Continent)
@@ -7341,7 +7408,6 @@ the Northern Hemisphere. [Wikipedia]")
       (distance ?LAND ?WATER ?DISTANCEMEASURE)
       (greaterThan ?DIST 5.0))))
 
-(subclass Iceberg Ice)
 (subclass Iceberg SelfConnectedObject)
 ; (subclass Iceberg (ExtensionFn Solid))
 
@@ -7368,7 +7434,7 @@ the Northern Hemisphere. [Wikipedia]")
   (instance ?BERG Iceberg)
   (exists (?PART ?WATER)
     (and
-      (instance ?PART Ice)
+      (attribute ?PART Ice)
       (most ?PART ?BERG)
       (instance ?WATER BodyOfWater)
       (covers ?WATER ?PART))))
@@ -8783,8 +8849,15 @@ paths into the main river of the system, which discharges into a
     (instance ?B WaterVehicle))
   (maritimeHazard ?S ?B))
 
-(documentation SeaIce EnglishWrittenLanguage "&%SeaIce is a kind of &%Ice that forms from the freezing of seawater, typically occurring in the polar regions of the Earth.")
-(subclass SeaIce Ice) ; ; incl glaciers in sea, floes, bergs
+(documentation SeaIce EnglishWrittenLanguage "&%SeaIce is a floating body of &%Ice, such as a floe, that forms from the freezing of seawater, typically occurring in the polar regions of the Earth.")
+(subclass SeaIce SelfConnectedObject) ; ; incl glaciers in sea, floes, bergs
+
+(=>
+  (instance ?SI SeaIce)
+  (exists (?ICE)
+    (and
+      (attribute ?ICE Ice)
+      (part ?ICE ?SI))))
 
 (subclass Reef LandForm)
 
@@ -9128,6 +9201,8 @@ paths into the main river of the system, which discharges into a
   EnglishWrittenLanguage
   "&%SparseVegetation describes the pattern of vegetation in an area where there is very little vegetation.")
 
+(instance Field LandVegetationAttribute)
+
 (subclass Shrub WoodyPlant)
 (documentation
   Shrub
@@ -9262,49 +9337,82 @@ paths into the main river of the system, which discharges into a
 
 ; Biome types:
 
-(subclass Biome Ecosystem)
+(subclass Biome RelationalAttribute)
 
 (documentation
   Biome
   EnglishWrittenLanguage
-  "&%Biome is the class of &%GeographicAreas representing major kinds of ecological communities, that is, areas in which certain kinds of plants, animals, weather, and terrain interact to produce and support a distinctive ecosystem.")
+  "&%Biome is the class of &%Attributes of a &%GeographicArea naming a major kind of ecological community, that is, the kind of plants, animals, weather, and terrain that interact there to produce and support a distinctive ecosystem.  They are attributes rather than classes because the community a given area supports changes while the area remains the same: forest is cleared for grazing, and grazing land returns to forest.")
 
-(subclass Forest LandArea)
-(disjoint Forest Field)
+(=>
+  (and
+    (instance ?B Biome)
+    (attribute ?AREA ?B))
+  (instance ?AREA GeographicArea))
+
+(instance Forest LandVegetationAttribute)
+(contraryAttribute Forest Field)
 (documentation
   Forest
   EnglishWrittenLanguage
-  "&%Forest is the class of large &%LandAreas that are covered by trees and associated undergrowth, either growing wild or managed for the purpose of timber production.")
+  "&%Forest is the &%LandVegetationAttribute of a large &%LandArea covered by trees and associated undergrowth, either growing wild or managed for the purpose of timber production.  It is an attribute because the same land loses it when cleared and gains it when trees are planted and grow.")
 
 (=>
-  (instance ?FOREST Forest)
-  (vegetationTypePattern ?FOREST BotanicalTree DenseVegetation))
+  (attribute ?FOREST Forest)
+  (and
+    (instance ?FOREST LandArea)
+    (vegetationTypePattern ?FOREST BotanicalTree DenseVegetation)))
 
-(subclass RainForest Biome)
-(subclass RainForest Forest)
+(instance RainForest LandVegetationAttribute)
+(instance RainForest Biome)
+(subAttribute RainForest Forest)
 
 (documentation
   RainForest
   EnglishWrittenLanguage
-  "&%RainForest is the subclass of &%LandAreas that are densely planted with trees.")
+  "&%RainForest is the &%LandVegetationAttribute of a &%LandArea carrying a closed canopy of trees sustained by high rainfall.  It is an attribute because the same land can be cleared for grazing and later carry forest again.")
 
 (=>
-  (instance ?FOREST RainForest)
-  (vegetationTypePattern ?FOREST BotanicalTree CanopiedVegetation))
+  (attribute ?FOREST RainForest)
+  (and
+    (attribute ?FOREST Forest)
+    (vegetationTypePattern ?FOREST BotanicalTree CanopiedVegetation)))
 
-(documentation TropicalRainForest EnglishWrittenLanguage "A &%TropicalRainForest is a kind of &%RainForest that is characterized by high annual rainfall and consistently warm temperatures, typically occurring in tropical regions near the equator of the Earth.")
-(subclass TropicalRainForest RainForest)
-(documentation TemperateRainForest EnglishWrittenLanguage "A &%TemperateRainForest is a kind of &%RainForest that is characterized by its location in a &%TemperateHardwoodForest region, typically occurring in coastal areas with moderate temperatures and high annual rainfall.")
-(subclass TemperateRainForest TemperateHardwoodForest)
-(subclass TemperateRainForest RainForest)
+(documentation TropicalRainForest EnglishWrittenLanguage "A &%TropicalRainForest is the &%RainForest attribute of land with high annual rainfall and consistently warm temperatures, typically occurring in tropical regions near the equator of the Earth.")
+(instance TropicalRainForest LandVegetationAttribute)
+(subAttribute TropicalRainForest RainForest)
 
-(documentation TemperateHardwoodForest EnglishWrittenLanguage "A &%TemperateHardwoodForest is a kind of &%Forest situated in a temperate climate zone that is characterized by a predominance of broad-leaved deciduous trees that shed their leaves annually.")
-(subclass TemperateHardwoodForest Biome)
-(subclass TemperateHardwoodForest Forest)
+(=>
+  (attribute ?F TropicalRainForest)
+  (attribute ?F RainForest))
 
-(documentation BorealForest EnglishWrittenLanguage "A &%BorealForest is a kind of &%Forest that constitutes a &%Biome characterized by the prevalence of coniferous trees and is typically found in the high latitudes of the Northern Hemisphere.")
-(subclass BorealForest Biome)
-(subclass BorealForest Forest)
+(documentation TemperateRainForest EnglishWrittenLanguage "A &%TemperateRainForest is the &%RainForest attribute of land in a &%TemperateHardwoodForest region, typically occurring in coastal areas with moderate temperatures and high annual rainfall.")
+(instance TemperateRainForest LandVegetationAttribute)
+(subAttribute TemperateRainForest RainForest)
+
+(=>
+  (attribute ?F TemperateRainForest)
+  (and
+    (attribute ?F RainForest)
+    (attribute ?F TemperateHardwoodForest)))
+
+(documentation TemperateHardwoodForest EnglishWrittenLanguage "A &%TemperateHardwoodForest is the &%LandVegetationAttribute of land in a temperate climate zone carrying a predominance of broad-leaved deciduous trees that shed their leaves annually.")
+(instance TemperateHardwoodForest LandVegetationAttribute)
+(instance TemperateHardwoodForest Biome)
+(subAttribute TemperateHardwoodForest Forest)
+
+(=>
+  (attribute ?F TemperateHardwoodForest)
+  (attribute ?F Forest))
+
+(documentation BorealForest EnglishWrittenLanguage "A &%BorealForest is the &%LandVegetationAttribute of land carrying a prevalence of coniferous trees, typically found in the high latitudes of the Northern Hemisphere.")
+(instance BorealForest LandVegetationAttribute)
+(instance BorealForest Biome)
+(subAttribute BorealForest Forest)
+
+(=>
+  (attribute ?F BorealForest)
+  (attribute ?F Forest))
 
 ; ; ; Jennie Pease ; 14th March 2023 ; Adding terms to BotanicalTree
 ; family and link them to WoodProducts in Economy.kif ;
@@ -9552,7 +9660,7 @@ paths into the main river of the system, which discharges into a
   "Pines are coniferous &%BotanicalTrees of the genus Pinus, in the family Pinaceae. They are evergreens, with needle- shaped leaves and propagate by dropping pine cones, which contains seeds. (from Wikipedia)")
 
 (=>
-  (instance ?FOREST BorealForest)
+  (attribute ?FOREST BorealForest)
   (vegetationType ?FOREST PineTree))
 
 (subclass CedarTree Conifer)
@@ -9595,31 +9703,32 @@ paths into the main river of the system, which discharges into a
   EnglishWrittenLanguage
   "A &%SpruceTree is a tree of the genus Picea with 35 species in the family of Pinaceae. They are found in the northern temperate and boreal regions.[Wikipedia]")
 
-(subclass Jungle Biome)
-(subclass Jungle LandArea)
+(instance Jungle Biome)
+(instance Jungle LandVegetationAttribute)
 
 (documentation
   Jungle
   EnglishWrittenLanguage
-  "&%Jungle is a subclass of fertile &%LandAreas that are overgrown with tropical vegetation.")
+  "&%Jungle is the &%Biome of a fertile &%LandArea overgrown with tropical vegetation.  It is an attribute because the same land loses it when cleared.")
 
 (=>
-  (instance ?FOREST Jungle)
-  (vegetationTypePattern ?FOREST Plant DenseVegetation))
+  (attribute ?FOREST Jungle)
+  (and
+    (instance ?FOREST LandArea)
+    (vegetationTypePattern ?FOREST Plant DenseVegetation)))
 
-(subclass Swamp Biome)
+(instance Swamp Biome)
 (documentation
   Swamp
   EnglishWrittenLanguage
-  "&%Swamp is a subclass of &%Biome that is &%Damp and overgrown with vegetation.")
+  "&%Swamp is the &%Biome of a &%LandArea that is &%Damp and overgrown with vegetation.  It is an attribute because the same land loses it when drained.")
 
 (=>
-  (instance ?SWAMP Swamp)
-  (attribute ?SWAMP Damp))
-
-(=>
-  (instance ?SWAMP Swamp)
-  (vegetationTypePattern ?SWAMP Grass DenseVegetation))
+  (attribute ?SWAMP Swamp)
+  (and
+    (instance ?SWAMP LandArea)
+    (attribute ?SWAMP Damp)
+    (vegetationTypePattern ?SWAMP Grass DenseVegetation)))
 
 (subclass Desert LandArea)
 (documentation
@@ -9685,54 +9794,63 @@ paths into the main river of the system, which discharges into a
 (orientation RedSea Sahel East)
 (orientation AtlanticOcean Sahel West)
 
-(subclass Oasis Biome)
-(subclass Oasis LandArea)
+(instance Oasis Biome)
 
 (documentation
   Oasis
   EnglishWrittenLanguage
-  "&%Oasis is a subclass of &%LandAreas that are fertile places within a desert, which have water and some vegetation.")
+  "&%Oasis is the &%Biome of a fertile &%LandArea within a desert, which has water and some vegetation.  It is an attribute because the same place loses it when its water dries up.")
 
 (=>
-  (instance ?OASIS Oasis)
+  (attribute ?OASIS Oasis)
+  (and
+    (instance ?OASIS LandArea)
+    (attribute ?OASIS FertileTerrain)))
+
+(=>
+  (attribute ?OASIS Oasis)
   (exists (?DESERT)
     (and
       (instance ?DESERT Desert)
       (located ?OASIS ?DESERT))))
 
 (=>
-  (instance ?OASIS Oasis)
+  (attribute ?OASIS Oasis)
   (exists (?WATER)
     (and
       (instance ?WATER FreshWaterArea)
       (located ?WATER ?OASIS))))
 
-(=>
-  (instance ?OASIS Oasis)
-  (attribute ?OASIS FertileTerrain))
-
-(subclass Grassland Biome)
-(subclass Grassland LandArea)
+(instance Grassland Biome)
+(instance Grassland LandVegetationAttribute)
 
 (documentation
   Grassland
   EnglishWrittenLanguage
-  "&%Grassland is the class of &%LandAreas where the predominant vegetation is some kind of grass.")
+  "&%Grassland is the &%Biome of a &%LandArea where the predominant vegetation is some kind of grass.  It is an attribute because the same land loses it when ploughed or built on.")
 
 (=>
-  (instance ?PLAIN Grassland)
-  (vegetationTypePattern ?PLAIN Grass GroundCoverVegetation))
+  (attribute ?PLAIN Grassland)
+  (and
+    (instance ?PLAIN LandArea)
+    (vegetationTypePattern ?PLAIN Grass GroundCoverVegetation)))
 
-(subclass Prairie Grassland)
 (subclass Prairie Plain)
+
+(=>
+  (instance ?PLAIN Prairie)
+  (attribute ?PLAIN Grassland))
 
 (documentation
   Prairie
   EnglishWrittenLanguage
   "&%Prairie is a class of large plains &%LandAreas with tall grass vegetation.")
 
-(subclass Pampa Grassland)
 (subclass Pampa Plain)
+
+(=>
+  (instance ?PLAIN Pampa)
+  (attribute ?PLAIN Grassland))
 
 (documentation
   Pampa
@@ -9743,8 +9861,11 @@ paths into the main river of the system, which discharges into a
   (instance ?PLAIN Pampa)
   (located ?PLAIN SouthAmerica))
 
-(subclass Savanna Grassland)
 (subclass Savanna Plain)
+
+(=>
+  (instance ?PLAIN Savanna)
+  (attribute ?PLAIN Grassland))
 
 (documentation
   Savanna
@@ -9772,8 +9893,11 @@ paths into the main river of the system, which discharges into a
     (located ?PLAIN Europe)
     (located ?PLAIN Asia)))
 
-(subclass Veldt Grassland)
 (subclass Veldt Plain)
+
+(=>
+  (instance ?PLAIN Veldt)
+  (attribute ?PLAIN Grassland))
 
 (documentation
   Veldt
@@ -9788,7 +9912,6 @@ paths into the main river of the system, which discharges into a
   (instance ?PLAIN Veldt)
   (vegetationTypePattern ?PLAIN Shrub ScatteredVegetation))
 
-(subclass Tundra Biome)
 (subclass Tundra Plain)
 ; (subclass Tundra ArcticRegion)
 
@@ -10026,6 +10149,9 @@ paths into the main river of the system, which discharges into a
 (documentation PollutedFishStocksIssue EnglishWrittenLanguage "A &%PollutedFishStocksIssue is a kind of &%EnvironmentalIssue that specifically concerns the degradation and contamination of fish populations and their habitats within a given body of water, posing a significant &%AreaOfConcern for ecological health and food security.")
 (instance PollutedFishStocksIssue EnvironmentalIssue)
 (instance NuclearPollutionIssue EnvironmentalIssue)
+(documentation NuclearPollutionIssue EnglishWrittenLanguage "An &%EnvironmentalIssue about the
+release of radioactive material into the environment, for example from
+nuclear weapons testing, reactor accidents or nuclear waste.")
 (documentation WildlifePoachingIssue EnglishWrittenLanguage "A &%WildlifePoachingIssue is a kind of &%EnvironmentalIssue that refers to the illegal act of hunting, capturing, or killing animals in the wild, typically in violation of local or international laws, which creates a significant &%AreaOfConcern regarding biodiversity and species conservation.")
 (instance WildlifePoachingIssue EnvironmentalIssue)
 (documentation AsbestosDisposalIssue EnglishWrittenLanguage "An &%AsbestosDisposalIssue is a kind of &%EnvironmentalIssue that specifically concerns the problematic and hazardous process of managing, transporting, and disposing of asbestos-containing materials to prevent environmental contamination and public health risks.")
@@ -10266,7 +10392,7 @@ paths into the main river of the system, which discharges into a
 (documentation
   Micrometer
   EnglishWrittenLanguage
-  "Submultiple of Metre. Symbol:µm. It is a unit of length in the metric system, equal to one million of a metre.")
+  "Submultiple of Meter. Symbol:µm. It is a unit of length in the metric system, equal to one million of a meter.")
 
 (documentation
   Micrometer
@@ -10362,29 +10488,29 @@ paths into the main river of the system, which discharges into a
           (part ?MBR ?SUB)
           (meetsSpatially ?C ?MBR))))))
 
-; 7 SulphurDioxide (new) Geography.kif
+; 7 SulfurDioxide (new) Geography.kif
 
-(subclass SulphurDioxide CompoundSubstance)
+(subclass SulfurDioxide CompoundSubstance)
 (documentation
-  SulphurDioxide
+  SulfurDioxide
   EnglishWrittenLanguage
   "&%SulfurDioxide is a toxic &%Gas with a chemical formula of SO2.")
 (documentation
-  SulphurDioxide
+  SulfurDioxide
   ChineseSimplifiedWriting
   "&%SulfurDioxide 是一种有毒的 &%Gas，它的化学 公式为SO2。")
 
-(termFormat EnglishWrittenLanguage SulphurDioxide "sulphur dioxide")
-(termFormat ChineseSimplifiedWriting SulphurDioxide "二氧化硫")
+(termFormat EnglishWrittenLanguage SulfurDioxide "sulphur dioxide")
+(termFormat ChineseSimplifiedWriting SulfurDioxide "二氧化硫")
 
-(molecularRatio Sulphur 1 SulphurDioxide)
-(molecularRatio Oxygen 2 SulphurDioxide)
+(molecularRatio Sulfur 1 SulfurDioxide)
+(molecularRatio Oxygen 2 SulfurDioxide)
 
-(roomTempState SulphurDioxide Gas)
+(roomTempState SulfurDioxide Gas)
 
 (=>
   (and
-    (instance ?Y SulphurDioxide)
+    (instance ?Y SulfurDioxide)
     (holdsDuring
       ?T
       (property ?Y StandardAmbientTemperaturePressure)))
@@ -10393,7 +10519,7 @@ paths into the main river of the system, which discharges into a
     (attribute ?Y Gas)))
 
 (=>
-  (instance ?Y SulphurDioxide)
+  (instance ?Y SulfurDioxide)
   (modalAttribute
     (exists (?D ?P)
       (and

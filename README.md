@@ -14,4 +14,4 @@ flowchart LR
 
 *Illustrative relationships in plain language. Consult the publisher for formal definitions and reuse terms.*
 
-This personal fork follows [ontologyportal/sumo](https://github.com/ontologyportal/sumo) at [`858d1e8314`](https://github.com/ontologyportal/sumo/commit/858d1e83142657cb03d2468205893fa157de0e68). The diagram and links are independent additions by [Thompson Axiomata](https://thompsonaxiomata.com/atlas/). The original [SUMO README](README.txt) accompanies the SUO-KIF sources. Credit to Articulate Software and Infosys.
+This personal fork follows [ontologyportal/sumo](https://github.com/ontologyportal/sumo) at [`091cdf7f71`](https://github.com/ontologyportal/sumo/commit/091cdf7f712d936e7f96a989e13ab1e120d3f32c). The diagram and links are independent additions by [Thompson Axiomata](https://thompsonaxiomata.com/atlas/). The original [SUMO README](README.txt) accompanies the SUO-KIF sources. Credit to Articulate Software and Infosys.

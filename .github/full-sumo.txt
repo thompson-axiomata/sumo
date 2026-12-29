@@ -29,6 +29,8 @@ Justice.kif
 Languages.kif
 Law.kif
 Media.kif
+MedicalConditions.kif
+HPOFindings.kif
 Medicine.kif
 Merge.kif
 Mid-level-ontology.kif
@@ -39,6 +41,7 @@ MilitaryProcesses.kif
 Music.kif
 naics.kif
 People.kif
+Pharmacology.kif
 pictureList.kif
 pictureList-ImageNet.kif
 QoSontology.kif

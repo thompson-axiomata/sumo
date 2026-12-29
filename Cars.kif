@@ -367,7 +367,7 @@ A jet engine is a gas turbine.  Not every &%Turbine is an
 
 (subclass Spark ElectricTransmission)
 (termFormat EnglishWrittenLanguage Spark "spark")
-(documentation Spark EnglishWrittenLanguage "An electric charge that moves from point to point across an &%Air gap, rather than travelling through a solid conductor.")
+(documentation Spark EnglishWrittenLanguage "An electric charge that moves from point to point across an &%Air gap, rather than traveling through a solid conductor.")
 (subclass Lightning Spark)
 
 (=>
@@ -1173,7 +1173,7 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
 
 (=>
   (and
-    (instance ?W TapWater)
+    (attribute ?W TapWater)
     (instance ?M Mixture)
     (part ?W ?M)
     (instance ?A Antifreeze)
@@ -2255,7 +2255,7 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
 (roomTempState SulfuricAcid Liquid)
 
 (molecularRatio Hydrogen 2 SulfuricAcid)
-(molecularRatio Sulphur 1 SulfuricAcid)
+(molecularRatio Sulfur 1 SulfuricAcid)
 (molecularRatio Oxygen 4 SulfuricAcid)
 
 (subclass Electrolyte ConductorSubstance)
@@ -2713,7 +2713,7 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
     
 ;;odometer
 (subclass Odometer MeasuringDevice)
-(documentation Odometer EnglishWrittenLanguage "An &%Odometer is a &%Device used for measuring the distance travelled by a vehicle, such as a car.[Wikipedia]")
+(documentation Odometer EnglishWrittenLanguage "An &%Odometer is a &%Device used for measuring the distance traveled by a vehicle, such as a car.[Wikipedia]")
 (names "odograph" Odometer)
 (typicalPart Odometer Vehicle)
 
@@ -3487,14 +3487,14 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
                     (WhenFn ?HARM)))))))))))
                                     
 (subclass RemoteIgnitionControl RemoteControl)
-(documentation RemoteIgnitionControl EnglishWrittenLanguage "A &%RemoteControl able to start the &%Engine of a &%PoweredVehicle using &%ElectronicSignalling.")
+(documentation RemoteIgnitionControl EnglishWrittenLanguage "A &%RemoteControl able to start the &%Engine of a &%PoweredVehicle using &%ElectronicSignaling.")
 (=>
   (instance ?X RemoteIgnitionControl)
   (hasPurpose ?X
     (exists (?VEHICLE ?ENGINE ?SIGNAL ?PROC)
       (and
         (instance ?VEHICLE PoweredVehicle)
-        (instance ?SIGNAL ElectronicSignalling)
+        (instance ?SIGNAL ElectronicSignaling)
         (instrument ?SIGNAL ?X)
         (destination ?SIGNAL ?VEHICLE)
         (instance ?ENGINE Engine)
@@ -3598,14 +3598,9 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
 
 (subclass Magnet Object)
 (termFormat EnglishWrittenLanguage Magnet "magnet")
-(documentation Magnet EnglishWrittenLanguage "Any object that emits &%Magnetism. Note that this includes both &%NaturalMagnets and &%Electromagnets and therefore the most specific superclass is &%Object, since natural magnets are divisible &%Substances and electromagnets are &%CorpuscularObjects.")
+(documentation Magnet EnglishWrittenLanguage "Any object able to emit &%Magnetism. Note that this includes both &%NaturalMagnets and &%Electromagnets and therefore the most specific superclass is &%Object, since natural magnets are divisible &%Substances and electromagnets are &%CorpuscularObjects.  It is the ability that is asserted and not its exercise: an &%Electromagnet with no &%Current through it is still a &%Magnet.")
 
-(=>
-  (instance ?M Magnet)
-  (exists (?MAG)
-    (and
-      (instance ?MAG Magnetism)
-      (instrument ?MAG ?M))))
+(capability Magnetism instrument Magnet)
 
 (subclass NaturalMagnet Magnet)
 (subclass NaturalMagnet NaturalSubstance)
@@ -3631,22 +3626,18 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
       (instrument ?M ?EM))))
 
 (=>
-  (instance ?EM Electromagnet)
-  (exists (?T1)
-    (or
-      (holdsDuring ?T1
-        (exists (?T ?E)
-          (and
-            (instance ?T Transfer)
-            (instance ?E Electricity)
-            (objectTransferred ?T ?E)
-            (path ?T ?EM))))
-      (not
-        (holdsDuring ?T1
-          (exists (?M)
-            (and
-              (instance ?M Magnetism)
-              (instrument ?M ?EM))))))))
+  (and
+    (instance ?EM Electromagnet)
+    (instance ?MAG Magnetism)
+    (instrument ?MAG ?EM))
+  (holdsDuring
+    (WhenFn ?MAG)
+    (exists (?T ?E)
+      (and
+        (instance ?T Transfer)
+        (instance ?E Electricity)
+        (objectTransferred ?T ?E)
+        (path ?T ?EM)))))
 
 (subclass Solenoid ElectricDevice)
 (termFormat EnglishWrittenLanguage Solenoid "solenoid")
@@ -4367,7 +4358,7 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
 (termFormat GermanWrittenLanguage InteriorVehicleEquipment "fahrzeugeinrichtung")
 (termFormat EnglishWrittenLanguage InteriorVehicleEquipment "vehicle interior")
 (subclass InteriorVehicleEquipment Artifact)
-(documentation InteriorVehicleEquipment EnglishWrittenLanguage "The objects &%Inside the passenger compartment of a &%RoadVehicle, such as the seats, dashboard and radio.")
+(documentation InteriorVehicleEquipment EnglishWrittenLanguage "The objects made to be &%Inside the passenger compartment of a &%RoadVehicle, such as the seats, dashboard and radio. A seat taken out of the car is still one.")
 
 (=>
   (instance ?IVE InteriorVehicleEquipment)
@@ -4390,7 +4381,7 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
 (externalImage RoverV8Engine "http://upload.wikimedia.org/wikipedia/commons/  4/  45/  Rover_V8_engine.jpg")
 (manufacturer RoverV8Engine RoverGroup)
 (termFormat EnglishWrittenLanguage RoverV8Engine "Rover v8")
-(documentation RoverV8Engine EnglishWrittenLanguage "The Rover V8 engine is a compact V8 internal combustion engine with aluminium cylinder heads and cylinder block, originally designed by General Motors and later re_designed and produced by Rover in the United Kingdom. It has been used in a wide range of vehicles from Rover and other manufacturers since its British debut in 1967. [from Wikipedia]")
+(documentation RoverV8Engine EnglishWrittenLanguage "The Rover V8 engine is a compact V8 internal combustion engine with aluminum cylinder heads and cylinder block, originally designed by General Motors and later re_designed and produced by Rover in the United Kingdom. It has been used in a wide range of vehicles from Rover and other manufacturers since its British debut in 1967. [from Wikipedia]")
 
 (=>
   (instance ?RV8 RoverV8Engine)
@@ -4633,16 +4624,18 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
 (domain engineDisplacement 2 VolumeMeasure)
 (documentation engineDisplacement EnglishWrittenLanguage "The total &%VolumeMeasure of all the &%EngineCylinders.")
 
-(subclass Mud Soil)
-(documentation Mud EnglishWrittenLanguage "A &%Mixture of &%Soil and &%Water.")
+(instance Mud InternalAttribute)
+(documentation Mud EnglishWrittenLanguage "The &%InternalAttribute of &%Soil that has &%Water mixed into it. It is an attribute because the same soil is mud while wet and ordinary soil once it dries.")
 (termFormat EnglishWrittenLanguage Mud "mud")
 
 (=>
-  (instance ?M Mud)
-  (exists (?W)
-    (and
-      (instance ?W WaterSolution)
-      (part ?W ?M))))
+  (attribute ?M Mud)
+  (and
+    (instance ?M Soil)
+    (exists (?W)
+      (and
+        (instance ?W WaterSolution)
+        (part ?W ?M)))))
 
 (subclass MudTire Tire)
 (documentation MudTire EnglishWrittenLanguage "A &%Tire designed to be used for &%Driving in &%Mud.")
@@ -4654,7 +4647,7 @@ the vehicle's &%Engine turns its &%Rotor, so that it keeps the vehicle's
   (hasPurpose ?MT
     (exists (?M)
       (and
-        (instance ?M Mud)
+        (attribute ?M Mud)
         (meetsSpatially ?MT ?M)))))
 
 (instance PeterbiltCorp Corporation)

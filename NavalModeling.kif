@@ -608,6 +608,9 @@
 
 ;; Logistics Planning
 (subclass LogisticsPlanning Planning)
+(documentation LogisticsPlanning EnglishWrittenLanguage "&%Planning whose purpose is to
+produce a &%LogisticsPlan. Every &%MilitaryLogistics process includes
+some logistics planning and some &%LogisticsTransfer.")
 (documentation Planning EnglishWrittenLanguage "Specifying a set of actions in order to meet a set of goals or objectives in support of a MilitaryLogistics operation.")
 (termFormat EnglishWrittenLanguage LogisticsPlanning "logistics planning")
 
@@ -621,6 +624,11 @@
 
 ;; Logistics Transfer
 (subclass LogisticsTransfer Transfer)
+(documentation LogisticsTransfer EnglishWrittenLanguage "A &%Transfer of supplies whose
+purpose is that a &%MilitaryUnit possesses them at the end of the
+transfer. Every &%MilitaryLogistics process includes one, and a
+&%LogisticsPlan represents one. It is distinguished from
+&%LogisticsPlanning, which plans the transfer.")
 (documentation Transfer EnglishWrittenLanguage "Any instance of Transfer that supports MilitaryLogistics operations.")
 (termFormat EnglishWrittenLanguage LogisticsTransfer "logistics transfer")
 
@@ -711,7 +719,7 @@
         (instance ?W WaterSolution)
         (instance ?W PurifiedWater))
       (instance ?B Boiling)
-      (instance ?S Steam)
+      (attribute ?S Steam)
       (instance ?F Fuel)
       (resource ?B ?F)
       (patient ?B ?W)
@@ -765,7 +773,7 @@
 
 ;; Hovercraft
 (subclass Hovercraft WaterVehicle)
-(documentation Hovercraft EnglishWrittenLanguage "A hovercraft, also known as an air-cushion vehicle or ACV,[2] is an amphibious craft capable of travelling over land, water, mud, ice, and various other surfaces. [from Wikipedia]")
+(documentation Hovercraft EnglishWrittenLanguage "A hovercraft, also known as an air-cushion vehicle or ACV,[2] is an amphibious craft capable of traveling over land, water, mud, ice, and various other surfaces. [from Wikipedia]")
 (termFormat EnglishWrittenLanguage Hovercraft "hovercraft")
 
 (=>

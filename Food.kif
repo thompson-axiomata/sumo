@@ -255,24 +255,32 @@ involved in the making of something.")
 (names "potable water" DrinkingWater)
 (roomTempState DrinkingWater Liquid)
 
-(subclass SparklingWater DrinkingWater)
+(instance SparklingWater InternalAttribute)
 (documentation
   SparklingWater
   EnglishWrittenLanguage
-  "&%SparklingWater is the class of &%DrinkingWater made
-with added carbon dioxide gas.")
+  "The &%InternalAttribute of &%DrinkingWater with
+added carbon dioxide gas. It is an attribute because the same water loses
+the gas as it goes flat.")
 (termFormat EnglishWrittenLanguage SparklingWater "sparkling water")
 
 (=>
-  (instance ?S SparklingWater)
-  (exists (?P ?W ?CD)
+  (attribute ?S SparklingWater)
+  (and
+    (instance ?S DrinkingWater)
+    (exists (?CD)
+      (and
+        (instance ?CD CarbonDioxide)
+        (part ?CD ?S)))))
+
+(=>
+  (attribute ?S SparklingWater)
+  (exists (?P ?CD)
     (and
       (instance ?P Putting)
-      (instance ?W DrinkingWater)
-      (destination ?P ?CD)
       (instance ?CD CarbonDioxide)
-      (result ?P ?S)
-      (part ?CD ?S))))
+      (patient ?P ?CD)
+      (destination ?P ?S))))
 
 (subclass PurifiedWater CompoundSubstance)
 (relatedInternalConcept PurifiedWater DrinkingWater)
@@ -307,19 +315,23 @@ oxidation, or electrodeionization.[Wikipedia]")
       (part ?S ?PW)
       (instance ?S Substance)))))
 
-(subclass TapWater FreshWater)
+(instance TapWater RelationalAttribute)
 (relatedInternalConcept TapWater DrinkingWater)
 (documentation
   TapWater
   EnglishWrittenLanguage
-  "&%TapWater is &%Water from the tap. It is mostly safe 
+  "&%TapWater is the &%RelationalAttribute of &%FreshWater from the tap. It is mostly safe 
 to be consumed by &%Human in some advanced countries, but it may also contain harmful substance,
 such as lead which are bad for human health. It is this reason that it is not classfified under
-&%DrinkingWater.")
+&%DrinkingWater. It is an attribute because the same water was in the mains before it was drawn.")
+
+(=>
+  (attribute ?TW TapWater)
+  (instance ?TW FreshWater))
 (termFormat EnglishWrittenLanguage TapWater "tap water")
 
 (=>
-  (instance ?TW TapWater)
+  (attribute ?TW TapWater)
   (exists (?LM ?F)
     (and
       (instance ?LM WaterMotion)
@@ -328,7 +340,7 @@ such as lead which are bad for human health. It is this reason that it is not cl
       (instance ?F Faucet))))
 
 (=>
-  (instance ?TW TapWater)
+  (attribute ?TW TapWater)
   (modalAttribute
     (instance
       ?TW
@@ -438,7 +450,7 @@ food by passing an electromagnetic wave through it")
   (and
     (instance ?DRINK Drinking)
     (patient ?DRINK ?BEV))
-  (instance ?BEV Beverage))
+  (attribute ?BEV Liquid))
 
 (instance CaffeinatedAttribute PreparedFoodAttribute)
 (relatedInternalConcept CaffeinatedAttribute DecafAttribute)
@@ -1233,8 +1245,11 @@ a &%part of the object.")
             (member ?M ?C)
             (part ?M ?O)))))))
 
-(subclass CoffeeGrind Powder)
 (subclass CoffeeGrind FoodFromPlant)
+
+(=>
+  (instance ?CG CoffeeGrind)
+  (attribute ?CG Powder))
 (documentation
   CoffeeGrind
   EnglishWrittenLanguage
@@ -1804,7 +1819,10 @@ is an &%Oven.")
 
 (subclass Flour PreparedFood)
 (subclass Flour FoodFromPlant)
-(subclass Flour Powder)
+
+(=>
+  (instance ?FL Flour)
+  (attribute ?FL Powder))
 (documentation
   Flour
   EnglishWrittenLanguage
@@ -2983,7 +3001,7 @@ the cooler regions of the Northern Hemisphere. [Wikipedia]")
   Elderberry
   EnglishWrittenLanguage
   "A &%Elderberry is the fruit of Sambucus, a genus of &%FloweringPlant 
-in the family adoxaceae.Elderberry is rich in anthocyanidins. Elderberry juice colour is listed by the US FDA
+in the family adoxaceae.Elderberry is rich in anthocyanidins. Elderberry juice color is listed by the US FDA
 as allowable in certified organic food products.[Wikipedia]")
 (termFormat EnglishWrittenLanguage Elderberry "elderberry")
 
@@ -3981,8 +3999,18 @@ either term is based purely on how the fruits are consumed. [Wikipedia]")
 (documentation
   PortabelloMushroom
   EnglishWrittenLanguage
-  "A &%PortabelloMushroom is a kind of &%Mushroom that is a mature version of the Agaricus bisporus, often used as a &%FruitOrVegetable in culinary contexts.")
-(subclass PortabelloMushroom Mushroom)
+  "&%PortabelloMushroom is the &%FullyFormed stage of a &%Mushroom of
+the species Agaricus bisporus, often used as a &%FruitOrVegetable in culinary
+contexts. It is an attribute rather than a class, because the same mushroom
+is harvested earlier as a cremini and grows into a portabello.")
+(instance PortabelloMushroom DevelopmentalAttribute)
+(subAttribute PortabelloMushroom FullyFormed)
+
+(=>
+  (attribute ?M PortabelloMushroom)
+  (and
+    (instance ?M Mushroom)
+    (attribute ?M FullyFormed)))
 
 ; ; JP 18Apr2023 ; revised and added defintion to cheese ;
 
@@ -5084,7 +5112,7 @@ cuisines. [Wikipedia]")
   Cask
   EnglishWrittenLanguage
   "A &%FluidContainer made of &%Wood, 
-typically used during the modern area for ageing of alcoholic beverages.")
+typically used during the modern area for aging of alcoholic beverages.")
 (=>
   (instance ?C Cask)
   (material Wood ?C))
@@ -5180,15 +5208,21 @@ distilling &%Wine.")
   "A &%Zucchini is a kind of &%Vegetable that is the edible fruit of a plant in the Cucurbitaceae family, specifically known for its cylindrical shape and mild flavor.")
 (subclass Zucchini Vegetable)
 
-(subclass Orchard CultivatedLandArea)
+(instance Orchard LandUseAttribute)
+(subAttribute Orchard CultivatedLandArea)
 (documentation
   Orchard
   EnglishWrittenLanguage
-  "A &%CollectionOfObjects of &%Trees that are the product
-of &%Agriculture and raised for their production of &%PlantAgriculturalProducts.")
+  "The &%CultivatedLandArea use of a &%LandArea where &%Trees
+are raised by &%Agriculture for their production of
+&%PlantAgriculturalProducts.")
 
 (=>
-  (instance ?O Orchard)
+  (attribute ?O Orchard)
+  (attribute ?O CultivatedLandArea))
+
+(=>
+  (attribute ?O Orchard)
   (exists (?A ?T)
     (and
       (instance ?A Agriculture)
@@ -5200,14 +5234,20 @@ of &%Agriculture and raised for their production of &%PlantAgriculturalProducts.
 (documentation
   FarmOfProductFn
   EnglishWrittenLanguage
-  "A &%Function that returns a class of the farm of
-a given type of &%Organism.")
+  "A &%Function that returns the &%LandUseAttribute of
+land farmed to produce a given type of &%Organism. A &%LandArea with that
+attribute is a &%CultivatedLandArea where &%Agriculture produces the
+&%Organism.")
 (domainSubclass FarmOfProductFn 1 Organism)
-(rangeSubclass FarmOfProductFn CultivatedLandArea)
+(range FarmOfProductFn LandUseAttribute)
 
 (=>
-  (instance
-    ?F
+  (attribute ?F
+    (FarmOfProductFn ?O))
+  (attribute ?F CultivatedLandArea))
+
+(=>
+  (attribute ?F
     (FarmOfProductFn ?O))
   (exists (?A ?OI)
     (and
@@ -5219,20 +5259,50 @@ a given type of &%Organism.")
 (documentation
   AppleOrchard
   EnglishWrittenLanguage
-  "An &%Orchard that produces &%Apple.")
-(subclass AppleOrchard Orchard)
+  "The &%Orchard use of a &%LandArea that produces &%Apple.")
+(instance AppleOrchard LandUseAttribute)
+(subAttribute AppleOrchard Orchard)
+
+(=>
+  (attribute ?O AppleOrchard)
+  (attribute ?O Orchard))
+
 (equal
   AppleOrchard
   (FarmOfProductFn Apple))
 
+(=>
+  (attribute ?O AppleOrchard)
+  (exists (?A ?P)
+    (and
+      (instance ?P Apple)
+      (instance ?A Agriculture)
+      (located ?A ?O)
+      (result ?A ?P))))
+
 (documentation
   Vineyard
   EnglishWrittenLanguage
-  "A &%CultivatedLandArea that produces &%WineGrape.")
-(subclass Vineyard CultivatedLandArea)
+  "The &%CultivatedLandArea use of a &%LandArea that produces &%WineGrape.")
+(instance Vineyard LandUseAttribute)
+(subAttribute Vineyard CultivatedLandArea)
+
+(=>
+  (attribute ?V Vineyard)
+  (attribute ?V CultivatedLandArea))
+
 (equal
   Vineyard
   (FarmOfProductFn WineGrape))
+
+(=>
+  (attribute ?V Vineyard)
+  (exists (?A ?P)
+    (and
+      (instance ?P WineGrape)
+      (instance ?A Agriculture)
+      (located ?A ?V)
+      (result ?A ?P))))
 
 (documentation
   WineGrape
