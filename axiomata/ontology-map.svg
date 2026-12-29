@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1758 1016" role="img" aria-labelledby="t d" font-family="Roboto, Segoe UI, Helvetica, Arial, sans-serif">
+<!-- Thompson Axiomata LLC — Brent Alexander Thompson -->
+<title id="t">Suggested Upper Merged Ontology (SUMO) architecture</title>
+<desc id="d">Upper: Upper ontology (Merge); Mid level: Mid-level ontology; Domains: society: Economy and finance, Government and military, Food and hospitality, Media, sport and language; Domains: science and technology: Medicine and anatomy, Geography and weather, Transport, Computing and engineering</desc>
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#0c2946"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b45f2a"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="46" y="66" font-size="34" font-weight="700" fill="#0c2946">Suggested Upper Merged Ontology (SUMO)</text>
+<text x="46" y="98" font-size="17" fill="#4c5d69">One upper ontology with many domain extensions</text>
+<text x="46" y="126" font-size="14" fill="#008881" font-weight="700">9,740 classes · 1,940 properties</text>
+<g transform="translate(1648.0 36)"><path fill="#008881" d="M32 5 2 56.96 32 39.64Z"/><path fill="#0c2946" d="M32 5 62 56.96 32 39.64Z"/><path fill="#23617a" d="M2 56.96 62 56.96 32 39.64Z"/></g>
+<rect x="24" y="176.0" width="1710.0" height="152.0" rx="16" fill="#e8edf3"/><rect x="24" y="176.0" width="6" height="152.0" rx="3" fill="#0c2946"/>
+<text x="46.0" y="210.0" font-size="18" fill="#0c2946" font-weight="700">Upper</text>
+<text x="46.0" y="233.0" font-size="13" fill="#4c5d69" font-weight="400">General categories</text>
+<rect x="24" y="359.0" width="1710.0" height="152.0" rx="16" fill="#e6f0f4"/><rect x="24" y="359.0" width="6" height="152.0" rx="3" fill="#23617a"/>
+<text x="46.0" y="393.0" font-size="18" fill="#23617a" font-weight="700">Mid level</text>
+<text x="46.0" y="416.0" font-size="13" fill="#4c5d69" font-weight="400">Bridge between upper and</text>
+<text x="46.0" y="434.0" font-size="13" fill="#4c5d69" font-weight="400">domains</text>
+<rect x="24" y="567.0" width="1710.0" height="152.0" rx="16" fill="#e2f3f1"/><rect x="24" y="567.0" width="6" height="152.0" rx="3" fill="#008881"/>
+<text x="46.0" y="601.0" font-size="18" fill="#008881" font-weight="700">Domains: society</text>
+<text x="46.0" y="624.0" font-size="13" fill="#4c5d69" font-weight="400">Commerce, government and</text>
+<text x="46.0" y="642.0" font-size="13" fill="#4c5d69" font-weight="400">culture</text>
+<rect x="24" y="750.0" width="1710.0" height="152.0" rx="16" fill="#f8efe5"/><rect x="24" y="750.0" width="6" height="152.0" rx="3" fill="#9a5a1e"/>
+<text x="46.0" y="784.0" font-size="18" fill="#9a5a1e" font-weight="700">Domains: science and</text>
+<text x="46.0" y="807.0" font-size="18" fill="#9a5a1e" font-weight="700">technology</text>
+<text x="46.0" y="830.0" font-size="13" fill="#4c5d69" font-weight="400">Bodies, machines and places</text>
+<path d="M992.0 379.0L992.0 352.5Q992.0 343.5 992.0 334.5L992.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M451.0 587.0L451.0 564.0Q451.0 555.0 460.0 555.0L831.0 555.0Q840.0 555.0 840.0 546.0L840.0 352.5Q840.0 343.5 849.0 343.5L983.0 343.5Q992.0 343.5 992.0 334.5L992.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M817.0 587.0L817.0 564.0Q817.0 555.0 826.0 555.0L831.0 555.0Q840.0 555.0 840.0 546.0L840.0 352.5Q840.0 343.5 849.0 343.5L983.0 343.5Q992.0 343.5 992.0 334.5L992.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M1183.0 587.0L1183.0 532.0Q1183.0 523.0 1174.0 523.0L1001.0 523.0Q992.0 523.0 992.0 514.0L992.0 491.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M1549.0 587.0L1549.0 564.0Q1549.0 555.0 1540.0 555.0L849.0 555.0Q840.0 555.0 840.0 546.0L840.0 352.5Q840.0 343.5 849.0 343.5L983.0 343.5Q992.0 343.5 992.0 334.5L992.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M451.0 770.0L451.0 743.5Q451.0 734.5 460.0 734.5L617.0 734.5Q626.0 734.5 626.0 725.5L626.0 564.0Q626.0 555.0 635.0 555.0L831.0 555.0Q840.0 555.0 840.0 546.0L840.0 352.5Q840.0 343.5 849.0 343.5L983.0 343.5Q992.0 343.5 992.0 334.5L992.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M817.0 770.0L817.0 743.5Q817.0 734.5 808.0 734.5L635.0 734.5Q626.0 734.5 626.0 725.5L626.0 564.0Q626.0 555.0 635.0 555.0L831.0 555.0Q840.0 555.0 840.0 546.0L840.0 352.5Q840.0 343.5 849.0 343.5L983.0 343.5Q992.0 343.5 992.0 334.5L992.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M1183.0 770.0L1183.0 743.5Q1183.0 734.5 1174.0 734.5L635.0 734.5Q626.0 734.5 626.0 725.5L626.0 564.0Q626.0 555.0 635.0 555.0L831.0 555.0Q840.0 555.0 840.0 546.0L840.0 352.5Q840.0 343.5 849.0 343.5L983.0 343.5Q992.0 343.5 992.0 334.5L992.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<path d="M1549.0 770.0L1549.0 743.5Q1549.0 734.5 1540.0 734.5L635.0 734.5Q626.0 734.5 626.0 725.5L626.0 564.0Q626.0 555.0 635.0 555.0L831.0 555.0Q840.0 555.0 840.0 546.0L840.0 352.5Q840.0 343.5 849.0 343.5L983.0 343.5Q992.0 343.5 992.0 334.5L992.0 308.0" fill="none" stroke-width="2" stroke="#0c2946" marker-end="url(#s)"/>
+<rect x="874.0" y="196.0" width="236" height="112" rx="10" fill="#fff" stroke="#0c2946" stroke-width="1.4"/><path d="M874.0 206.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#0c2946"/>
+<text x="886.0" y="219.0" font-size="15" fill="#fff" font-weight="700">Upper ontology (Merge)</text>
+<text x="1098.0" y="219.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">719</text>
+<text x="886.0" y="250.0" font-size="13.5" fill="#19242d" >Physical</text>
+<text x="886.0" y="271.0" font-size="13.5" fill="#19242d" >Abstract</text>
+<rect x="874.0" y="379.0" width="236" height="112" rx="10" fill="#fff" stroke="#23617a" stroke-width="1.4"/><path d="M874.0 389.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#23617a"/>
+<text x="886.0" y="402.0" font-size="15" fill="#fff" font-weight="700">Mid-level ontology</text>
+<text x="1098.0" y="402.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">1,744</text>
+<text x="886.0" y="433.0" font-size="13.5" fill="#19242d" >Holder</text>
+<text x="886.0" y="454.0" font-size="13.5" fill="#19242d" >Electric Device</text>
+<text x="886.0" y="475.0" font-size="13.5" fill="#19242d" >Agreement</text>
+<rect x="325.0" y="587.0" width="236" height="112" rx="10" fill="#fff" stroke="#008881" stroke-width="1.4"/><path d="M325.0 597.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#008881"/>
+<text x="337.0" y="610.0" font-size="15" fill="#fff" font-weight="700">Economy and finance</text>
+<text x="549.0" y="610.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">470</text>
+<text x="337.0" y="641.0" font-size="13.5" fill="#19242d" >Food From Plant</text>
+<text x="337.0" y="662.0" font-size="13.5" fill="#19242d" >Investment</text>
+<text x="337.0" y="683.0" font-size="13.5" fill="#19242d" >Liability Account</text>
+<rect x="691.0" y="587.0" width="236" height="112" rx="10" fill="#fff" stroke="#008881" stroke-width="1.4"/><path d="M691.0 597.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#008881"/>
+<text x="703.0" y="610.0" font-size="15" fill="#fff" font-weight="700">Government and military</text>
+<text x="915.0" y="610.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">776</text>
+<text x="703.0" y="641.0" font-size="13.5" fill="#19242d" >Military Platform</text>
+<text x="703.0" y="662.0" font-size="13.5" fill="#19242d" >Military Operation</text>
+<text x="703.0" y="683.0" font-size="13.5" fill="#19242d" >Biochemical Agent</text>
+<rect x="1057.0" y="587.0" width="236" height="112" rx="10" fill="#fff" stroke="#008881" stroke-width="1.4"/><path d="M1057.0 597.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#008881"/>
+<text x="1069.0" y="610.0" font-size="15" fill="#fff" font-weight="700">Food and hospitality</text>
+<text x="1281.0" y="610.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">387</text>
+<text x="1069.0" y="641.0" font-size="13.5" fill="#19242d" >Reservation</text>
+<text x="1069.0" y="662.0" font-size="13.5" fill="#19242d" >Dairy Artifact</text>
+<text x="1069.0" y="683.0" font-size="13.5" fill="#19242d" >Seafood</text>
+<rect x="1423.0" y="587.0" width="236" height="112" rx="10" fill="#fff" stroke="#008881" stroke-width="1.4"/><path d="M1423.0 597.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#008881"/>
+<text x="1435.0" y="610.0" font-size="13" fill="#fff" font-weight="700">Media, sport and language</text>
+<text x="1647.0" y="610.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">692</text>
+<text x="1435.0" y="641.0" font-size="13.5" fill="#19242d" >Language Family</text>
+<text x="1435.0" y="662.0" font-size="13.5" fill="#19242d" >Creole Language</text>
+<text x="1435.0" y="683.0" font-size="13.5" fill="#19242d" >Afro Asiatic Language</text>
+<rect x="325.0" y="770.0" width="236" height="112" rx="10" fill="#fff" stroke="#9a5a1e" stroke-width="1.4"/><path d="M325.0 780.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#9a5a1e"/>
+<text x="337.0" y="793.0" font-size="15" fill="#fff" font-weight="700">Medicine and anatomy</text>
+<text x="549.0" y="793.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">2,397</text>
+<text x="337.0" y="824.0" font-size="13.5" fill="#19242d" >Nerve</text>
+<text x="337.0" y="845.0" font-size="13.5" fill="#19242d" >Arm Bone</text>
+<text x="337.0" y="866.0" font-size="13.5" fill="#19242d" >Foot Bone</text>
+<rect x="691.0" y="770.0" width="236" height="112" rx="10" fill="#fff" stroke="#9a5a1e" stroke-width="1.4"/><path d="M691.0 780.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#9a5a1e"/>
+<text x="703.0" y="793.0" font-size="15" fill="#fff" font-weight="700">Geography and weather</text>
+<text x="915.0" y="793.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">417</text>
+<text x="703.0" y="824.0" font-size="13.5" fill="#19242d" >Climate Zone</text>
+<text x="703.0" y="845.0" font-size="13.5" fill="#19242d" >Storm</text>
+<text x="703.0" y="866.0" font-size="13.5" fill="#19242d" >Deciduous Tree</text>
+<rect x="1057.0" y="770.0" width="236" height="112" rx="10" fill="#fff" stroke="#9a5a1e" stroke-width="1.4"/><path d="M1057.0 780.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#9a5a1e"/>
+<text x="1069.0" y="793.0" font-size="15" fill="#fff" font-weight="700">Transport</text>
+<text x="1281.0" y="793.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">509</text>
+<text x="1069.0" y="824.0" font-size="13.5" fill="#19242d" >Rail Vehicle</text>
+<text x="1069.0" y="845.0" font-size="13.5" fill="#19242d" >Relief Delivery Plan</text>
+<text x="1069.0" y="866.0" font-size="13.5" fill="#19242d" >Transit System</text>
+<rect x="1423.0" y="770.0" width="236" height="112" rx="10" fill="#fff" stroke="#9a5a1e" stroke-width="1.4"/><path d="M1423.0 780.0a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v24h-236z" fill="#9a5a1e"/>
+<text x="1435.0" y="793.0" font-size="13" fill="#fff" font-weight="700">Computing and engineering</text>
+<text x="1647.0" y="793.0" font-size="13" fill="#fff" text-anchor="end" fill-opacity=".85">863</text>
+<text x="1435.0" y="824.0" font-size="13.5" fill="#19242d" >Computer Process</text>
+<text x="1435.0" y="845.0" font-size="13.5" fill="#19242d" >Software</text>
+<text x="1435.0" y="866.0" font-size="13.5" fill="#19242d" >User Action</text>
+<text x="46.0" y="940.0" font-size="13" fill="#19242d" font-weight="700">How to read it</text>
+<path d="M156 936.0h44" stroke="#0c2946" stroke-width="2" marker-end="url(#s)"/>
+<text x="210.0" y="940.0" font-size="13" fill="#4c5d69" >specializes</text>
+<text x="298.0" y="940.0" font-size="13" fill="#4c5d69" >Numbers count classes. Names are the main classes or attributes inside.</text>
+<path d="M24 960.0h1710.0" stroke="#dce3eb"/>
+<text x="46.0" y="988.0" font-size="13" fill="#4c5d69" >Source: SUMO, repository master branch, KIF sources</text>
+<text x="1712.0" y="988.0" font-size="13" fill="#4c5d69" text-anchor="end">Figure by Brent Alexander Thompson · Thompson Axiomata LLC · thompsonaxiomata.com/atlas</text>
+</svg>
