@@ -1,8 +1,12 @@
-## SUMO · Independent study guide
+## <img src="axiomata/mark.svg" width="26" alt="Thompson Axiomata logo"> SUMO · Independent study guide
 
 [Teaching example in WebVOWL](https://webvowl.thompsonaxiomata.com/#sumo-example) · [Explore the Atlas record](https://thompsonaxiomata.com/atlas/record/sumo/) · [Publisher resource](https://www.ontologyportal.org/)
 
 The original theory uses SUO-KIF. A complete current OWL translation with redistribution terms was not verified.
+
+<a href="axiomata/ontology-map.svg"><img src="axiomata/ontology-map.svg" alt="Suggested Upper Merged Ontology (SUMO) architecture: upper, mid level, domains: society, domains: science and technology"></a>
+
+**[About this map](axiomata/README.md)**
 
 <p align="center"><a href="https://thompson-axiomata.github.io/sumo/"><img src="https://raw.githubusercontent.com/thompson-axiomata/sumo/axiomata-docs/webvowl.png" width="860" alt="WebVOWL graph of SUMO, teaching example"></a></p>
 
